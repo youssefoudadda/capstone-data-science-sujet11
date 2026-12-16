@@ -1,0 +1,99 @@
+{
+  "n_observations": 249,
+  "n_villes": 24,
+  "features_num": [
+    "densite_concurrents_500m",
+    "densite_meme_categorie_osm_500m",
+    "distance_universite_km",
+    "distance_pole_activite_km",
+    "distance_centre_km",
+    "ratio_meme_categorie_500m",
+    "log_densite_concurrents",
+    "proximite_centre_inv"
+  ],
+  "features_cat": [
+    "categorie_osm_match",
+    "ville",
+    "cuisine_principale"
+  ],
+  "colonnes_transformees": 32,
+  "meilleur_modele": "Random Forest",
+  "modele_shap": "Random Forest",
+  "mae_naif_mediane_cv5": 4.365,
+  "mae_meilleur_cv5": 4.619,
+  "gain_relatif_vs_mediane_pct": -5.82,
+  "top_10_shap": {
+    "Ratio même catégorie (500 m)": 1.0611,
+    "Proximité centre (1 / (1 + d))": 0.7136,
+    "Distance centre-ville (km)": 0.6598,
+    "Densité même catégorie OSM (500 m)": 0.1908,
+    "Distance pôle d'activité (km)": 0.1807,
+    "Ville : Meknes": 0.1575,
+    "Distance université (km)": 0.1416,
+    "OSM : restaurant": 0.1347,
+    "Ville : Marrakech": 0.1088,
+    "log(1 + densité concurrents)": 0.0924
+  },
+  "comparaison": [
+    {
+      "Modele": "Naïf (Médiane)",
+      "MAE_CV5": 4.365,
+      "MAE_CV5_std": 0.797,
+      "RMSE_CV5": 7.71,
+      "R2_CV5": -0.059,
+      "MAE_GroupKFold": 4.438,
+      "RMSE_GroupKFold": 7.794,
+      "R2_GroupKFold": -0.0822
+    },
+    {
+      "Modele": "Random Forest",
+      "MAE_CV5": 4.619,
+      "MAE_CV5_std": 0.742,
+      "RMSE_CV5": 7.43,
+      "R2_CV5": 0.0164,
+      "MAE_GroupKFold": 4.677,
+      "RMSE_GroupKFold": 7.584,
+      "R2_GroupKFold": -0.0247
+    },
+    {
+      "Modele": "Naïf (Moyenne)",
+      "MAE_CV5": 4.626,
+      "MAE_CV5_std": 0.656,
+      "RMSE_CV5": 7.53,
+      "R2_CV5": -0.01,
+      "MAE_GroupKFold": 4.731,
+      "RMSE_GroupKFold": 7.609,
+      "R2_GroupKFold": -0.0313
+    },
+    {
+      "Modele": "XGBoost",
+      "MAE_CV5": 4.794,
+      "MAE_CV5_std": 0.607,
+      "RMSE_CV5": 7.6,
+      "R2_CV5": -0.029,
+      "MAE_GroupKFold": 4.751,
+      "RMSE_GroupKFold": 7.736,
+      "R2_GroupKFold": -0.0662
+    },
+    {
+      "Modele": "LightGBM",
+      "MAE_CV5": 4.796,
+      "MAE_CV5_std": 0.696,
+      "RMSE_CV5": 7.531,
+      "R2_CV5": -0.0105,
+      "MAE_GroupKFold": 4.941,
+      "RMSE_GroupKFold": 7.763,
+      "R2_GroupKFold": -0.0735
+    },
+    {
+      "Modele": "Ridge (L2)",
+      "MAE_CV5": 4.826,
+      "MAE_CV5_std": 0.747,
+      "RMSE_CV5": 7.577,
+      "R2_CV5": -0.0227,
+      "MAE_GroupKFold": 5.01,
+      "RMSE_GroupKFold": 7.652,
+      "R2_GroupKFold": -0.043
+    }
+  ]
+}
