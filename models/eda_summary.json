@@ -1,0 +1,164 @@
+{
+  "effectifs": {
+    "glovo_urls": 3491,
+    "glovo_avec_note": 2727,
+    "osm_univers": 9107,
+    "jeu_modelisation": 249,
+    "villes_glovo": 31,
+    "villes_modelisation": 24
+  },
+  "distribution_note_pct": {
+    "glovo_notees": {
+      "n": 2727,
+      "moyenne": 91.02,
+      "ecart_type": 8.1,
+      "mediane": 93.0,
+      "q25": 89.0,
+      "q75": 96.0,
+      "min": 21.0,
+      "max": 100.0
+    },
+    "jeu_modelisation": {
+      "n": 249,
+      "moyenne": 91.71,
+      "ecart_type": 7.51,
+      "mediane": 93.0,
+      "q25": 90.0,
+      "q75": 96.0,
+      "min": 49.0,
+      "max": 100.0
+    }
+  },
+  "osm": {
+    "par_categorie": {
+      "cafe": 4704,
+      "restaurant": 3121,
+      "fast_food": 850,
+      "bakery": 427,
+      "bakery;cafe": 5
+    },
+    "par_geometrie": {
+      "point": 8793,
+      "polygone": 314
+    }
+  },
+  "correlations_spearman": {
+    "densite_concurrents_500m": {
+      "spearman_rho": 0.0375,
+      "p_value": 0.5558,
+      "n": 249
+    },
+    "distance_centre_km": {
+      "spearman_rho": 0.1311,
+      "p_value": 0.0387,
+      "n": 249
+    },
+    "distance_universite_km": {
+      "spearman_rho": -0.0786,
+      "p_value": 0.2242,
+      "n": 241
+    },
+    "distance_pole_activite_km": {
+      "spearman_rho": 0.0187,
+      "p_value": 0.7685,
+      "n": 249
+    }
+  },
+  "valeurs_manquantes_modelisation": {
+    "id_glovo": 103,
+    "id_point": 103,
+    "statut_affiche": 249,
+    "secteurs_observes": 146,
+    "nb_secteurs": 146,
+    "categories_glovo": 103,
+    "cuisine_principale": 173,
+    "densite_meme_cuisine_glovo_500m": 173,
+    "distance_universite_km": 8
+  },
+  "top_12_villes": [
+    {
+      "ville": "El-jadida",
+      "url_glovo": 78,
+      "notes_glovo": 69,
+      "osm_toutes_categories": 150,
+      "notes_avec_position_candidate": 13
+    },
+    {
+      "ville": "Bouskoura",
+      "url_glovo": 85,
+      "notes_glovo": 78,
+      "osm_toutes_categories": 9,
+      "notes_avec_position_candidate": 3
+    },
+    {
+      "ville": "Tetouan",
+      "url_glovo": 101,
+      "notes_glovo": 79,
+      "osm_toutes_categories": 252,
+      "notes_avec_position_candidate": 10
+    },
+    {
+      "ville": "Mohammedia",
+      "url_glovo": 129,
+      "notes_glovo": 96,
+      "osm_toutes_categories": 76,
+      "notes_avec_position_candidate": 8
+    },
+    {
+      "ville": "Meknes",
+      "url_glovo": 132,
+      "notes_glovo": 102,
+      "osm_toutes_categories": 298,
+      "notes_avec_position_candidate": 17
+    },
+    {
+      "ville": "Kenitra",
+      "url_glovo": 135,
+      "notes_glovo": 112,
+      "osm_toutes_categories": 154,
+      "notes_avec_position_candidate": 10
+    },
+    {
+      "ville": "Fes",
+      "url_glovo": 169,
+      "notes_glovo": 130,
+      "osm_toutes_categories": 2732,
+      "notes_avec_position_candidate": 30
+    },
+    {
+      "ville": "Agadir",
+      "url_glovo": 147,
+      "notes_glovo": 133,
+      "osm_toutes_categories": 244,
+      "notes_avec_position_candidate": 8
+    },
+    {
+      "ville": "Tanger",
+      "url_glovo": 227,
+      "notes_glovo": 191,
+      "osm_toutes_categories": 578,
+      "notes_avec_position_candidate": 21
+    },
+    {
+      "ville": "Rabat",
+      "url_glovo": 295,
+      "notes_glovo": 243,
+      "osm_toutes_categories": 1015,
+      "notes_avec_position_candidate": 46
+    },
+    {
+      "ville": "Marrakech",
+      "url_glovo": 496,
+      "notes_glovo": 381,
+      "osm_toutes_categories": 889,
+      "notes_avec_position_candidate": 12
+    },
+    {
+      "ville": "Casablanca",
+      "url_glovo": 1031,
+      "notes_glovo": 725,
+      "osm_toutes_categories": 1326,
+      "notes_avec_position_candidate": 45
+    }
+  ]
+}
