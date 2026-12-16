@@ -1,4 +1,4 @@
-# Note de Cadrage — Capstone Project Data Science
+﻿# Note de Cadrage — Capstone Project Data Science
 ## Sujet 11 : Offre de restauration et choix d'implantation
 
 **Établissement :** École Hassania des Travaux Publics (EHTP) — 2ème Année GIS  
@@ -40,12 +40,12 @@ Ce projet répond à une **double problématique** :
 
 ## 4. Périmètre et Définition des Variables
 
-- **Périmètre géographique :** Casablanca, Rabat et Marrakech.
+- **Périmètre géographique :** 31 villes marocaines recensées dans [le bilan par ville](../data/processed/bilan_villes.csv), dont Casablanca, Rabat, Marrakech, Agadir, Fès et Tanger. Trois villes disposent de relevés par secteur. Les autres sont couvertes par des listes génériques.
 - **Volume cible :** 5 000 à 10 000 restaurants et ~50 000 avis collectés.
 - **Méthodologie :** Processus **CRISP-DM** en 6 phases.
 
 ### Variable cible (Target)
-- `note_moyenne` : Note moyenne du restaurant sur une échelle de `1.0` à `5.0` (problème de régression).
+- La cible de régression est `note_pct`, le pourcentage de recommandations Glovo. La note TripAdvisor sur cinq est étudiée séparément sur un échantillon de contrôle.
 
 ### Variables explicatives retenues (Features)
 | Catégorie | Variables | Justification métier |
@@ -62,8 +62,12 @@ Ce projet répond à une **double problématique** :
 - **Critères Data / Modélisation :**
   - Jeu de données propre, structuré et documenté (sans fuite de données lors de la préparation).
   - Au moins **3 modèles** comparés avec validation croisée 5-fold.
-  - Performance cible sur le jeu de test : **$\text{MAE} < 0.30$** et **$R^2 \ge 0.50$**.
+  - Comparer la MAE en points de pourcentage à celle de modèles naïfs entraînés sur les mêmes plis (moyenne et médiane). Évaluer aussi le R² et la généralisation par ville.
   - Interprétation des prédictions via l'importance des variables et les valeurs **SHAP**.
 - **Critères Applicatifs :**
   - Application web déployée et accessible en ligne (Streamlit).
   - Affichage cartographique des zones de chalandise recommandées et de la densité de concurrents par type de cuisine.
+
+## 6. Conditions de collecte et limites
+
+Lors de la consultation des [conditions d'utilisation de Glovo Maroc](https://glovoapp.com/docs/fr/legal/terms/), aucune interdiction explicite de consultation automatisée n'a été relevée, ce qui ne vaut pas autorisation formelle de réutilisation massive. L'équipe respecte strictement `robots.txt` et interrompt immédiatement toute requête en cas de refus d'accès (HTTP 403, comme constaté sur TripAdvisor) ou de protection anti-automatisation.
