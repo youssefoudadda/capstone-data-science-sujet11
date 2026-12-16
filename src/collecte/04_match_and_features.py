@@ -129,6 +129,12 @@ def main():
 
     # ------------------------------------------------------------------ rapport chiffré
     avec_note = glovo.dropna(subset=["note_pct"])
+    rapport_existant = {}
+    chemin_rapport = config.DATA_PROCESSED / "rapport_collecte.json"
+    if chemin_rapport.exists():
+        rapport_existant = json.loads(chemin_rapport.read_text(encoding="utf-8"))
+
+    mae_desc = float((avec_note["note_pct"] - avec_note["note_pct"].mean()).abs().mean()) if len(avec_note) else np.nan
     rapport = {
         "avis_individuels_collectes": 0,
         "unite_glovo": "URL distincte, succursale non garantie",
@@ -142,8 +148,16 @@ def main():
         "jeu_modelisation_par_ville": modele["ville"].value_counts().to_dict(),
         "osm_univers": int(len(osm_final)),
         "taux_localisation_des_notes_pct": round(100 * len(modele) / max(len(avec_note), 1), 1),
+        "villes_glovo": int(glovo["ville"].nunique()),
+        "osm_par_categorie": osm_final["categorie_osm"].value_counts().to_dict(),
+        "mae_moyenne_descriptive_pct": round(mae_desc, 3) if np.isfinite(mae_desc) else None,
     }
-    (config.DATA_PROCESSED / "rapport_collecte.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
+    for cle in ("observations_glovo", "urls_notees_au_moins_une_fois",
+                "tripadvisor_fiches_echantillon", "tripadvisor_villes_reperes",
+                "tripadvisor_correspondances_a_verifier"):
+        if cle in rapport_existant:
+            rapport[cle] = rapport_existant[cle]
+    chemin_rapport.write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
 
     log.info("=" * 60)
     for k, v in rapport.items():

@@ -1,4 +1,9 @@
-"""Calcul optionnel de la population locale à partir d'un raster WorldPop (GeoTIFF)."""
+"""
+Calcul optionnel de la population locale à partir d'un raster WorldPop (GeoTIFF).
+
+Prérequis : télécharger le raster Maroc 100 m (EPSG:4326, ex. mar_ppp_2020_UNadj.tif)
+depuis https://hub.worldpop.org/ et le placer dans data/raw/worldpop/.
+"""
 import numpy as np
 import pandas as pd
 import rasterio

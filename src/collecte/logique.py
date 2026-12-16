@@ -1,4 +1,4 @@
-﻿"""Fonctions de parsing, d'appariement et de calcul spatial."""
+"""Fonctions de parsing, d'appariement et de calcul spatial."""
 import json
 import math
 import re

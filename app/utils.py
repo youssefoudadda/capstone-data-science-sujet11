@@ -1,4 +1,5 @@
 """Utilitaires partagés et chargement mis en cache pour l'application Streamlit."""
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -45,8 +46,20 @@ def charger_resumes_json():
 
 @st.cache_resource
 def charger_modele():
-    """Charge le pipeline scikit-learn sérialisé (meilleur modèle pré-ouverture)."""
-    return joblib.load(MODELS_DIR / "best_pipeline.joblib")
+    """Charge le pipeline scikit-learn sérialisé (avec ré-entraînement de secours si incompatibilité Cloud)."""
+    chemin = MODELS_DIR / "best_pipeline.joblib"
+    try:
+        return joblib.load(chemin)
+    except Exception:
+        spec = importlib.util.spec_from_file_location("mod_02", ANALYSE_DIR / "02_modelisation.py")
+        mod_02 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod_02)
+        df = pd.read_csv(DATA_PROCESSED / "restaurants_modelisation.csv")
+        X = mod_02.construire_features_pre_ouverture(df)
+        y = pd.to_numeric(df["note_pct"], errors="coerce")
+        pipe = mod_02.definir_modeles()["Random Forest"]
+        pipe.fit(X, y)
+        return pipe
 
 
 @st.cache_data(ttl="30m")

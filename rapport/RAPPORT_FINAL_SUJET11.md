@@ -5,7 +5,7 @@
 **Module :** Data Science  
 **Encadrant :** Pr. Abdelhamid FADIL  
 **Binôme :** Youssef Oudadda & Hiba Farchi  
-**Date :** 14 décembre 2026  
+**Date :** Décembre 2026  
 
 ---
 
@@ -56,8 +56,8 @@ L'exploration (`src/analyse/01_eda.py`) met en évidence plusieurs résultats cl
 ## 4. Préparation des données et appariement SIG (Phase 4 CRISP-DM)
 
 1. **Appariement strict Glovo $\leftrightarrow$ OSM (`04_match_and_features.py`)** : normalisation des noms, exclusion des mots génériques et des chaînes ambiguës (seuil de similarité $\ge 95/100$ et marge $\ge 5$ points sur le second candidat, unicité garantie par `osm_id`). Cela produit **249 fiches notées et localisées** sur **24 villes** (taux de localisation = **9,1 %**). Les **2 478** fiches notées sans position certaine sont exclues de la modélisation spatiale plutôt que d'être géolocalisées arbitrairement.
-2. **Projection et variables spatiales** : calcul en projection métrique locale UTM (`logique.projeter_local`) et recherche `cKDTree` sans auto-comptage (`osm_id_self` exclu). Les 8 valeurs manquantes de `distance_universite_km` (villes sans POI université dans OSM) sont conservées en `NaN` dans le CSV et imputées **uniquement à l'intérieur des plis d'entraînement** via `SimpleImputer(strategy="median", add_indicator=True)`.
-3. **Variables pré-ouverture uniquement (`src/analyse/02_modelisation.py`)** : 8 variables numériques (`densite_concurrents_500m`, `densite_meme_categorie_osm_500m`, `distance_universite_km`, `distance_pole_activite_km`, `distance_centre_km`, `ratio_meme_categorie_500m`, `log_densite_concurrents`, `proximite_centre_inv`) + 3 variables catégorielles (`categorie_osm_match`, `ville`, `cuisine_principale`). Toutes les variables post-ouverture (`nombre_avis_min`, `rang`, `secteurs_observes`, `score_match`) sont strictement exclues.
+2. **Projection et variables spatiales** : calcul en projection plane métrique locale (`logique.projeter_local`, projection équirectangulaire tangente en mètres ; les centroïdes des polygones OSM étant calculés en UTM 29N `EPSG:32629` dans `03_extract_osm.py`) et recherche `cKDTree` sans auto-comptage (`osm_id_self` exclu). Les 8 valeurs manquantes de `distance_universite_km` (villes sans POI université dans OSM) sont conservées en `NaN` dans le CSV et imputées **uniquement à l'intérieur des plis d'entraînement** via `SimpleImputer(strategy="median", add_indicator=True)`.
+3. **Variables pré-ouverture et complétude (`src/analyse/02_modelisation.py`)** : 8 variables numériques (`densite_concurrents_500m`, `densite_meme_categorie_osm_500m`, `distance_universite_km`, `distance_pole_activite_km`, `distance_centre_km`, `ratio_meme_categorie_500m`, `log_densite_concurrents`, `proximite_centre_inv`) + 3 variables catégorielles (`categorie_osm_match` renseignée à 100 %, `ville` à 100 %, `cuisine_principale` renseignée à 30,5 % soit 76/249 fiches — les 69,5 % manquants étant imputés en `"Non renseignée"` sans inférence sur le nom). Toutes les variables post-ouverture (`nombre_avis_min`, `rang`, `secteurs_observes`, `score_match`) sont strictement exclues.
 
 ---
 
@@ -67,22 +67,22 @@ Quatre familles de modèles ont été comparées aux deux baselines naïves avec
 
 | Modèle | MAE CV5 (± écart-type) | RMSE CV5 | $R^2$ CV5 | MAE GroupKFold (ville) | $R^2$ GroupKFold |
 |---|---:|---:|---:|---:|---:|
-| **Naïf (Médiane)** | **4,365** (± 0,797) | 7,611 | -0,0590 | **4,438** | -0,0822 |
-| **Random Forest** | **4,619** (± 0,742) | **7,433** | **+0,0164** | **4,677** | **-0,0247** |
-| **Naïf (Moyenne)** | 4,626 (± 0,656) | 7,533 | -0,0100 | 4,731 | -0,0313 |
-| **XGBoost** | 4,794 (± 0,607) | 7,604 | -0,0290 | 4,751 | -0,0662 |
-| **LightGBM** | 4,796 (± 0,696) | 7,535 | -0,0105 | 4,941 | -0,0735 |
-| **Ridge (L2)** | 4,826 (± 0,747) | 7,580 | -0,0227 | 5,010 | -0,0430 |
+| **Naïf (Médiane)** | **4,365** (± 0,797) | 7,710 | -0,0590 | **4,438** | -0,0822 |
+| **Random Forest** | **4,619** (± 0,742) | **7,430** | **+0,0164** | **4,677** | **-0,0247** |
+| **Naïf (Moyenne)** | 4,626 (± 0,656) | 7,530 | -0,0100 | 4,731 | -0,0313 |
+| **XGBoost** | 4,794 (± 0,607) | 7,600 | -0,0290 | 4,751 | -0,0662 |
+| **LightGBM** | 4,796 (± 0,696) | 7,531 | -0,0105 | 4,941 | -0,0735 |
+| **Ridge (L2)** | 4,826 (± 0,747) | 7,577 | -0,0227 | 5,010 | -0,0430 |
 
 ### Interprétation des résultats et SHAP
-- **Constat honnête** ([07_comparaison_modeles.png](figures/07_comparaison_modeles.png), [08_predictions_vs_reel.png](figures/08_predictions_vs_reel.png)) : parmi les modèles ML, **Random Forest** obtient la meilleure performance (MAE CV5 = **4,619**, RMSE = **7,433**, $R^2 = +0{,}0164$), battant légèrement la moyenne naïve (4,626) mais restant derrière la **médiane naïve** en MAE (`4,365`, soit un écart relatif de **-5,82 %**). En `GroupKFold` par ville, l'erreur reste proche (4,677 vs 4,438).
+- **Constat honnête** ([07_comparaison_modeles.png](figures/07_comparaison_modeles.png), [08_predictions_vs_reel.png](figures/08_predictions_vs_reel.png)) : parmi les modèles ML, **Random Forest** obtient la meilleure performance (MAE CV5 = **4,619**, RMSE = **7,430**, $R^2 = +0{,}0164$), battant légèrement la moyenne naïve (4,626) mais restant derrière la **médiane naïve** en MAE (`4,365`, soit un écart relatif de **-5,82 %**). En `GroupKFold` par ville, l'erreur reste proche (4,677 vs 4,438).
 - **Explication métier (SHAP)** ([09_shap_importance.png](figures/09_shap_importance.png), [10_shap_beeswarm.png](figures/10_shap_beeswarm.png)) : les 5 variables les plus influentes sur Random Forest sont le **ratio de concurrence de même catégorie dans 500 m** (`1,061`), la **proximité du centre** (`0,714`), la **distance au centre-ville** (`0,660`), la **densité de même catégorie OSM** (`0,191`) et la **distance au pôle d'activité** (`0,181`). Cependant, la satisfaction Glovo étant fortement asymétrique (médiane 93 %) et pilotée par des facteurs internes (qualité culinaire, prix, service), la seule localisation avant ouverture possède un pouvoir prédictif très limité.
 
 ---
 
 ## 6. Moteur SIG et Application Web Déployée (Phase 6 CRISP-DM)
 
-L'application multipage **RestauMap Maroc** (`app/streamlit_app.py`, Streamlit 1.68 + PyDeck + Apache ECharts) intègre 5 vues :
+L'application multipage **RestauMap Maroc** (`app/streamlit_app.py`, Streamlit + PyDeck + Apache ECharts) intègre 5 vues :
 1. **Vue d'ensemble** : KPIs vérifiés et graphique comparatif par ville (sans additionner Glovo et OSM).
 2. **Carte de l'offre · SIG** : superposition interactive des 9 107 établissements OSM, des 249 fiches Glovo localisées (colorées selon `note_pct`) et des 4 285 POI.
 3. **Recommandation d'implantation (`src/analyse/recommandation_sig.py`)** : évaluation multicritères sur une grille régulière de 500 m restreinte au tissu urbain actif, pondération ajustable (concurrence directe, proximité pôles, proximité universités, vitalité urbaine modérée) avec renormalisation automatique si une ville n'a pas de POI universitaire, et affichage PyDeck des **zones de chalandise (polygones de 500 m)** du Top 5 face aux concurrents directs.
@@ -96,5 +96,5 @@ L'application multipage **RestauMap Maroc** (`app/streamlit_app.py`, Streamlit 1
 - **Validation technique et qualité** : ensemble des tests d'intégration validés (`tests/test_analyse_et_app.py`) vérifiant l'absence de valeurs manquantes sur les coordonnées/cible, la non-régression du moteur SIG `recommandation_sig.py`, le chargement de `best_pipeline.joblib` et l'exécution sans exception des 5 pages de l'application Streamlit.
 - **Limites et perspectives** :
   1. Intégrer le raster **WorldPop 100 m Maroc** (`05_add_population.py`) ou les données du recensement HCP pour disposer d'une vraie variable de demande résidentielle.
-  2. Obtenir un jeu de données autorisé pour TripAdvisor / menus / gammes de prix et avis textuels (permettant d'intégrer le prix et l'analyse de sentiment NLP).
+  2. Obtenir un jeu de données autorisé pour TripAdvisor / menus / gammes de prix et avis textuels (l'API commerciale `developer-tripadvisor.com` étant plafonnée à 3–5 avis récents par lieu, payante après faible quota, et interdisant par CGU le stockage local pour l'entraînement ML), et enrichir `cuisine_principale` (aujourd'hui renseignée à 30,5 %, soit 69,5 % manquants).
   3. Remplacer les fenêtres rectangulaires des villes par des limites communales officielles (GADM / HCP) et calculer les zones de chalandise par isochrones sur réseau routier (`osmnx` / Valhalla).

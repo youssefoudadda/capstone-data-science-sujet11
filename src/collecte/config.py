@@ -31,7 +31,7 @@ DELAI_MAX_S = 2.0
 TIMEOUT_S = 30
 MAX_ESSAIS = 4             # tentatives sur erreur 429 / 5xx
 
-# Glovo
+# Glovo : 3 métropoles pilotes pour 01_scrape_glovo.py (les 31 villes sont dans VILLES_PROJET)
 GLOVO_BASE = "https://glovoapp.com"
 GLOVO_PAGE_CATEGORIES = "/fr/ma/{ville}/categories/restaurants_1"
 VILLES_GLOVO = ["casablanca", "rabat", "marrakech"]

@@ -1,0 +1,553 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{babel, positioning, shapes.geometric, arrows.meta, calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% --- Palette EHTP / Data Science SIG ---
+\definecolor{NavyEHTP}{HTML}{0F2942}
+\definecolor{TealSIG}{HTML}{0E7C7B}
+\definecolor{AmberAccent}{HTML}{D97706}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{MutedText}{HTML}{64748B}
+\definecolor{SoftBg}{HTML}{F4F7FA}
+\definecolor{SoftTeal}{HTML}{E6F4F4}
+\definecolor{SoftAmber}{HTML}{FEF3C7}
+\definecolor{SoftBorder}{HTML}{D6E0EB}
+
+% --- Configuration Beamer ---
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+
+\setbeamercolor{normal text}{fg=SlateText, bg=white}
+\setbeamercolor{structure}{fg=NavyEHTP}
+\setbeamercolor{itemize item}{fg=TealSIG}
+\setbeamercolor{itemize subitem}{fg=AmberAccent}
+\setbeamertemplate{itemize item}{\scriptsize\raise0.15ex\hbox{$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\scriptsize\raise0.1ex\hbox{$\blacktriangleright$}}
+
+% Variables de rubrique pour l'en-tete
+\newcommand{\rubrique}{CAPSTONE DATA SCIENCE}
+\newcommand{\setrubrique}[1]{\renewcommand{\rubrique}{#1}}
+
+% En-tete de diapositive
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=1.15cm, dp=0.18cm, leftskip=7mm, rightskip=7mm]{frametitle}%
+    \vspace*{1.5mm}%
+    {\scriptsize\bfseries\color{TealSIG}\MakeUppercase{\rubrique}}\\[-1pt]%
+    {\large\bfseries\color{NavyEHTP}\insertframetitle}%
+    \\[2pt]%
+    {\color{SoftBorder}\rule{\textwidth}{0.6pt}}%
+  \end{beamercolorbox}%
+}
+
+% Pied de page
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.55cm, dp=0.15cm, leftskip=7mm, rightskip=7mm]{footline}%
+      {\color{SoftBorder}\rule{\textwidth}{0.5pt}}\\[2pt]%
+      \scriptsize\color{MutedText}%
+      EHTP -- 2e ann\'ee GIS -- Capstone Data Science Sujet 11 -- Youssef Oudadda \& Hiba Farchi%
+      \hfill%
+      \textbf{\color{NavyEHTP}\insertframenumber{} / \inserttotalframenumber}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% Style des cartes tcolorbox
+\newtcolorbox{carte}[2][NavyEHTP]{%
+  enhanced,
+  colback=SoftBg,
+  colframe=#1,
+  boxrule=0.6pt,
+  arc=2.5pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small,
+  coltitle=white,
+  colbacktitle=#1,
+  title={#2}
+}
+
+\newtcolorbox{cartealete}[2][AmberAccent]{%
+  enhanced,
+  colback=SoftAmber!35!white,
+  colframe=#1,
+  boxrule=0.7pt,
+  arc=2.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small,
+  coltitle=white,
+  colbacktitle=#1,
+  title={#2}
+}
+
+\newtcolorbox{cadrefig}[1][]{%
+  enhanced,
+  colback=white,
+  colframe=SoftBorder,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=3pt, right=3pt, top=3pt, bottom=3pt,
+  #1
+}
+
+\title{Sujet 11 : Offre de restauration et choix d'implantation au Maroc}
+\subtitle{De la collecte \'ethique multi-sources \`a la mod\'elisation ML sans fuite et \`a l'aide \`a la d\'ecision g\'eospatiale}
+\author{Youssef Oudadda \& Hiba Farchi}
+\institute{\'Ecole Hassania des Travaux Publics (EHTP) -- 2e ann\'ee GIS}
+\date{D\'ecembre 2026}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1 : PAGE DE GARDE
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  % Bandeau superieur
+  \fill[NavyEHTP] (current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+  \fill[TealSIG] ([yshift=-1.05cm]current page.north west) rectangle ([yshift=-1.14cm]current page.north east);
+  \node[anchor=west, text=white, font=\footnotesize\bfseries] at ([xshift=8mm, yshift=-0.52cm]current page.north west)
+    {\'ECOLE HASSANIA DES TRAVAUX PUBLICS \textperiodcentered{} 2e ANN\'EE GIS \textperiodcentered{} MODULE DATA SCIENCE};
+  \node[anchor=east, text=AmberAccent!70!white, font=\footnotesize\bfseries] at ([xshift=-8mm, yshift=-0.52cm]current page.north east)
+    {SOUTENANCE CAPSTONE};
+  % Bandeau inferieur
+  \fill[SoftBg] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+  \draw[SoftBorder, line width=0.6pt] ([yshift=1.0cm]current page.south west) -- ([yshift=1.0cm]current page.south east);
+  \node[anchor=west, text=NavyEHTP, font=\small\bfseries] at ([xshift=8mm, yshift=0.50cm]current page.south west)
+    {R\'ealis\'e par : Youssef Oudadda \& Hiba Farchi};
+  \node[anchor=center, text=SlateText, font=\small] at ([yshift=0.50cm]current page.south)
+    {Encadrant : Pr. Abdelhamid Fadil};
+  \node[anchor=east, text=TealSIG, font=\small\bfseries] at ([xshift=-8mm, yshift=0.50cm]current page.south east)
+    {D\'ecembre 2026};
+\end{tikzpicture}
+
+\vspace*{0.85cm}
+\begin{center}
+  {\LARGE\bfseries\color{NavyEHTP} Sujet 11 : Offre de restauration et choix d'implantation au Maroc}\\[6pt]
+  {\normalsize\color{SlateText} De la collecte \'ethique multi-sources \`a la mod\'elisation ML sans fuite\\
+  et \`a l'aide \`a la d\'ecision g\'eospatiale (Streamlit + PyDeck + SHAP)}
+\end{center}
+
+\vspace{0.35cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.235\textwidth}
+    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+      \centering
+      {\Large\bfseries\color{NavyEHTP} 3\,491 / 2\,727}\\[3pt]
+      {\scriptsize\color{SlateText} Fiches Glovo (31 villes)}
+    \end{tcolorbox}
+  \end{column}
+  \begin{column}{0.245\textwidth}
+    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+      \centering
+      {\Large\bfseries\color{NavyEHTP} 9\,107 + 4\,285}\\[3pt]
+      {\scriptsize\color{SlateText} Objets \& POI OpenStreetMap}
+    \end{tcolorbox}
+  \end{column}
+  \begin{column}{0.235\textwidth}
+    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=AmberAccent, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+      \centering
+      {\Large\bfseries\color{NavyEHTP} 249}\\[3pt]
+      {\scriptsize\color{SlateText} Fiches certifi\'ees \& mod\'elis\'ees}
+    \end{tcolorbox}
+  \end{column}
+  \begin{column}{0.235\textwidth}
+    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+      \centering
+      {\Large\bfseries\color{NavyEHTP} 5 pages}\\[3pt]
+      {\scriptsize\color{SlateText} Application SIG RestauMap Maroc}
+    \end{tcolorbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2 : CADRAGE & METHODOLOGIE
+% ==============================================================================
+\setrubrique{1. Cadrage \& M\'ethodologie}
+\begin{frame}{Double probl\'ematique m\'etier et d\'emarche CRISP-DM}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.485\textwidth}
+    \begin{carte}[NavyEHTP]{Volet 1 -- Pr\'ediction pr\'e-ouverture (ML)}
+      \footnotesize
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Cible :} Pourcentage de recommandation Glovo \texttt{note\_pct} (0--100 \%).
+        \item \textbf{Contrainte stricte :} Uniquement des variables connues avant ouverture.
+        \item \textbf{Crit\`ere relatif :} Comparer MAE \& $R^2$ aux baselines Na\"if M\'ediane / Moyenne.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+  \begin{column}{0.485\textwidth}
+    \begin{carte}[TealSIG]{Volet 2 -- Aide \`a l'implantation (SIG)}
+      \footnotesize
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Couverture :} 31 villes marocaines (Casablanca, Rabat, Marrakech...).
+        \item \textbf{Maillage spatial :} Grille urbaine r\'eguli\`ere de 500 m $\times$ 500 m.
+        \item \textbf{D\'ecision :} Score multicrit\`eres ajustable \& zones de chalandise.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+\end{columns}
+
+\vspace{0.45cm}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.20cm,
+  phase/.style={rectangle, rounded corners=3pt, draw=NavyEHTP, fill=SoftBg,
+                minimum width=2.14cm, minimum height=1.65cm, align=center, font=\scriptsize}
+]
+  \node[phase] (p1) {\textbf{\color{TealSIG} 1. M\'etier}\\[3pt] Note de cadrage\\ \& crit\`ere relatif};
+  \node[phase, right=of p1] (p2) {\textbf{\color{TealSIG} 2. Collecte}\\[3pt] Glovo, OSM ODbL\\ \& refus HTTP 403};
+  \node[phase, right=of p2] (p3) {\textbf{\color{TealSIG} 3. Exploration}\\[3pt] Effet plafond 93 \%\\ \& Spearman};
+  \node[phase, right=of p3] (p4) {\textbf{\color{TealSIG} 4. Pr\'eparation}\\[3pt] 249 appariements\\ \& \texttt{cKDTree} plan};
+  \node[phase, right=of p4] (p5) {\textbf{\color{TealSIG} 5. Mod\'elisation}\\[3pt] Pipeline sans fuite\\ \& SHAP};
+  \node[phase, right=of p5] (p6) {\textbf{\color{TealSIG} 6. D\'eploiement}\\[3pt] App Streamlit\\ 5 vues + SIG};
+  \foreach \a/\b in {p1/p2, p2/p3, p3/p4, p4/p5, p5/p6} {
+    \draw[-{Latex[length=2mm]}, TealSIG, thick] (\a.east) -- (\b.west);
+  }
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3 : COLLECTE DES DONNEES
+% ==============================================================================
+\setrubrique{2. Collecte des donn\'ees}
+\begin{frame}{Sources h\'et\'erog\`enes, \'ethique et refus de toute donn\'ee invent\'ee}
+\footnotesize
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{NavyEHTP}
+\color{white}\textbf{Source} & \color{white}\textbf{Protocole \& acc\`es} & \color{white}\textbf{Volume v\'erifi\'e} & \color{white}\textbf{R\^ole \& licence} \\
+\midrule
+\textbf{Glovo Maroc} & Pages publiques invit\'e, filtrage promos & \textbf{3\,491 URL} (2\,727 not\'ees) & Cible \texttt{note\_pct} \& cuisines \\
+\rowcolor{SoftBg}
+\textbf{OpenStreetMap} & Geofabrik Maroc (points + polygones) & \textbf{9\,107} \'etab. + \textbf{4\,285} POI & Concurrence \& POI (ODbL 1.0) \\
+\textbf{TripAdvisor} & HTTP 403 (anti-bot) d\`es les 1res requ\^etes & \textbf{0 fiche} (arr\^et \'ethique) & Limite : 0 avis / prix \\
+\rowcolor{SoftBg}
+\textbf{WorldPop 100 m} & Raster absent en local (0 valeur fictive) & Non int\'egr\'e (script pr\^et) & Perspective RGPH / WorldPop \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.25cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.57\textwidth}
+    \begin{carte}[NavyEHTP]{Principes de rigueur}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{3pt}
+        \item \textbf{\'Ethique \& Loi 09-08 :} Contr\^ole \texttt{robots.txt}, pauses $\ge 1$ s, aucune donn\'ee personnelle ni contournement 403.
+        \item \textbf{Principe GIGO :} Z\'ero coordonn\'ee tir\'ee au hasard, z\'ero population constante par ville.
+        \item \textbf{S\'eparation des univers :} Glovo et OSM ne sont jamais additionn\'es dans un m\^eme total.
+        \item \textbf{Bandeaux filtr\'es :} Exclusions des offres promotionnelles (-40 \%) lues comme notes.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+  \begin{column}{0.405\textwidth}
+    \begin{cartealete}[TealSIG]{Apport d\'ecisif des polygones OSM (Geofabrik)}
+      \scriptsize
+      \vspace{2pt}
+      La fusion \textbf{points (8\,793) + polygones (314)} porte l'univers \`a \textbf{9\,107 objets} et r\'eduit de \textbf{14 \`a 5} les villes sans campus universitaire.
+      \vspace{2pt}
+    \end{cartealete}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4 : EDA DISTRIBUTION
+% ==============================================================================
+\setrubrique{3. Analyse exploratoire (EDA)}
+\begin{frame}{Effet plafond de la cible \texttt{note\_pct} et repr\'esentativit\'e}
+\begin{center}
+  \begin{cadrefig}
+    \includegraphics[width=0.90\textwidth, height=3.55cm, keepaspectratio]{01_distribution_note_pct.png}
+  \end{cadrefig}
+\end{center}
+
+\vspace{0.12cm}
+\begin{carte}[NavyEHTP]{Chiffres cl\'es de l'EDA}
+  \scriptsize
+  \begin{minipage}[t]{0.48\linewidth}
+    \begin{itemize}\setlength\itemsep{2.5pt}
+      \item \textbf{Asym\'etrie forte :} Sur 2\,727 fiches not\'ees, m\'ediane = \textbf{93,0 \%} (Q1 = 89 \%, Q3 = 96 \%, moy. = 91,02 \%).
+      \item \textbf{Jeu g\'eolocalis\'e :} Sur 249 fiches appari\'ees, m\'ediane identique (\textbf{93,0 \%}, moy. = 91,71 \%, min = 49 \%).
+    \end{itemize}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.48\linewidth}
+    \begin{itemize}\setlength\itemsep{2.5pt}
+      \item \textbf{Valeurs extr\^emes :} Conserv\'ees car r\'eelles (restaurants faiblement not\'es).
+      \item \textbf{Cons\'equence ML :} La m\'ediane est une baseline tr\`es difficile \`a battre (\textbf{MAE = 4,365 pts}).
+    \end{itemize}
+  \end{minipage}
+\end{carte}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5 : EDA SPATIALE
+% ==============================================================================
+\setrubrique{3. Analyse exploratoire spatiale}
+\begin{frame}{Couverture compar\'ee par ville et contr\^ole cartographique}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.45\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{02_couverture_villes_glovo_osm.png}
+    \end{cadrefig}
+  \end{column}
+  \begin{column}{0.525\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{06_carte_offre_3_metropoles.png}
+    \end{cadrefig}
+  \end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\begin{tcolorbox}[enhanced, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=5pt, bottom=5pt]
+  \footnotesize
+  \textbf{\color{NavyEHTP} Lecture spatiale :} Casablanca domine l'offre Glovo (\textbf{725 fiches not\'ees}) tandis que F\`es est tr\`es dense dans OSM (\textbf{2\,732 objets}). Tous les points g\'eolocalis\'es tombent dans les zones urbaines r\'eelles (\textbf{0 point hors zone}).
+\end{tcolorbox}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6 : PREPARATION & FEATURE ENGINEERING
+% ==============================================================================
+\setrubrique{4. Pr\'eparation \& Feature Engineering}
+\begin{frame}{Appariement strict, calcul spatial plan et z\'ero fuite de donn\'ees}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.535\textwidth}
+    \begin{carte}[NavyEHTP]{1. Appariement Glovo $\leftrightarrow$ OSM}
+      \scriptsize
+      Normalisation textuelle + RapidFuzz $\ge 95/100$ et marge $\ge 5$ pts ; exclusion des cha\^ines ambigu\"es $\rightarrow$ \textbf{249 fiches certifi\'ees (9,1 \%)}.
+    \end{carte}
+    \vspace{0.12cm}
+    \begin{carte}[TealSIG]{2. Variables SIG (plan local + \texttt{cKDTree})}
+      \scriptsize
+      Densit\'es dans 500 m (toutes cat\'egories \& m\^eme cat\'egorie, hors \'etablissement lui-m\^eme) et distances centre, universit\'e, p\^ole d'activit\'e.
+    \end{carte}
+    \vspace{0.12cm}
+    \begin{carte}[AmberAccent]{3. Z\'ero fuite de donn\'ees}
+      \scriptsize
+      Exclusion totale de \texttt{nombre\_avis\_min}, \texttt{rang} et \texttt{secteurs\_observes}. Pipeline \texttt{scikit-learn} (m\'ediane + \texttt{StandardScaler} + \texttt{OneHot} $\rightarrow$ 32 col.).
+    \end{carte}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=4.75cm, keepaspectratio]{05_matrice_correlation.png}
+    \end{cadrefig}
+    \vspace{2pt}
+    {\scriptsize\centering \textbf{\color{NavyEHTP} Corr\'elations de Spearman avec \texttt{note\_pct} (faibles)}\\
+    Max : \texttt{distance\_centre\_km} ($\rho = +0{,}131$, $p = 0{,}039$) ; densit\'e 500 m ($p = 0{,}56$).\par}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7 : MODELISATION & VALIDATION CROISEE
+% ==============================================================================
+\setrubrique{5. Mod\'elisation \& Validation crois\'ee}
+\begin{frame}{Comparaison de 6 approches en KFold (5 plis) et GroupKFold (ville)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \scriptsize
+    \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \rowcolor{NavyEHTP}
+    \color{white}\textbf{Mod\`ele} & \color{white}\textbf{MAE CV5} & \color{white}\textbf{$R^2$ CV5} & \color{white}\textbf{MAE GroupCV} \\
+    \midrule
+    \rowcolor{SoftTeal}
+    \textbf{Na\"if (M\'ediane)} & \textbf{4,365 $\pm$ 0,80} & -0,0590 & \textbf{4,438} \\
+    \textbf{Random Forest} & \textbf{4,619 $\pm$ 0,74} & \textbf{+0,0164} & 4,677 \\
+    \rowcolor{SoftBg}
+    Na\"if (Moyenne) & 4,626 $\pm$ 0,66 & -0,0100 & 4,731 \\
+    XGBoost & 4,794 $\pm$ 0,61 & -0,0290 & 4,751 \\
+    \rowcolor{SoftBg}
+    LightGBM & 4,796 $\pm$ 0,70 & -0,0105 & 4,941 \\
+    Ridge (L2) & 4,826 $\pm$ 0,75 & -0,0227 & 5,010 \\
+    \bottomrule
+    \end{tabular}
+
+    \vspace{0.28cm}
+    \begin{cartealete}[AmberAccent]{Constat scientifique honn\^ete (-5,82 \% vs M\'ediane)}
+      \scriptsize
+      \textbf{Random Forest} est le meilleur mod\`ele ML (MAE = 4,619, $R^2 = +0{,}0164$) mais reste derri\`ere \textbf{Na\"if M\'ediane} (4,365). L'adresse seule ne pr\'edit pas la qualit\'e culinaire.
+    \end{cartealete}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=5.0cm, keepaspectratio]{07_comparaison_modeles.png}
+    \end{cadrefig}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8 : INTERPRETABILITE SHAP
+% ==============================================================================
+\setrubrique{5. Interpr\'etabilit\'e SHAP}
+\begin{frame}{Quelles variables spatiales p\`esent le plus -- et pourquoi pivoter vers le SIG ?}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.51\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{09_shap_importance.png}
+    \end{cadrefig}
+  \end{column}
+  \begin{column}{0.465\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{10_shap_beeswarm.png}
+    \end{cadrefig}
+  \end{column}
+\end{columns}
+
+\vspace{0.22cm}
+\begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=5pt, bottom=5pt]
+  \scriptsize
+  \textbf{\color{NavyEHTP} Top 3 SHAP (Random Forest) :} Ratio m\^eme cat\'egorie 500 m (\textbf{1,06 pts}), Proximit\'e centre $1/(1+d)$ (\textbf{0,71 pts}) et Distance centre-ville (\textbf{0,66 pts}) $\rightarrow$ puisque la localisation structure l'environnement concurrentiel mais pas la note intrins\`eque, la valeur m\'etier repose sur le \textbf{moteur d'implantation SIG}.
+\end{tcolorbox}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9 : APPLICATION WEB VUES 1 & 2
+% ==============================================================================
+\setrubrique{6. Application Web RestauMap Maroc}
+\begin{frame}{Interface multipage Streamlit : Vue d'ensemble \& Carte de l'offre SIG}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.485\textwidth}
+    \begin{carte}[NavyEHTP]{Page 1 -- Vue d'ensemble (KPIs \& couverture)}
+      \centering
+      \includegraphics[width=\linewidth, height=4.35cm, keepaspectratio]{app_01_vue_ensemble.png}
+    \end{carte}
+  \end{column}
+  \begin{column}{0.485\textwidth}
+    \begin{carte}[TealSIG]{Page 2 -- Carte interactive SIG (PyDeck)}
+      \centering
+      \includegraphics[width=\linewidth, height=4.35cm, keepaspectratio]{app_02_carte_offre.png}
+    \end{carte}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10 : APPLICATION WEB IMPLANTATION SIG
+% ==============================================================================
+\setrubrique{6. Application Web RestauMap Maroc}
+\begin{frame}{Moteur de recommandation d'implantation sur grille urbaine de 500 m}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.61\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=5.45cm, keepaspectratio]{app_03_implantation.png}
+    \end{cadrefig}
+  \end{column}
+  \begin{column}{0.365\textwidth}
+    \begin{carte}[TealSIG]{Logique d\'ecisionnelle SIG}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{6pt}
+        \item \textbf{Enveloppe active :} Maillage de 500 m restreint au tissu urbain r\'eel OSM.
+        \item \textbf{4 crit\`eres pond\'er\'es :} Faible concurrence directe, p\^oles d'activit\'e, universit\'es et vitalit\'e mod\'er\'ee.
+        \item \textbf{Renormalisation :} Si une ville n'a pas de POI universitaire, les poids restants sont r\'e\'equilibr\'es.
+        \item \textbf{Zones de chalandise :} Trac\'e polygonal de 500 m autour du Top 5 face aux concurrents directs.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11 : APPLICATION WEB SIMULATEUR
+% ==============================================================================
+\setrubrique{6. Application Web RestauMap Maroc}
+\begin{frame}{Simulateur pr\'e-ouverture \& transparence sur l'incertitude}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.61\textwidth}
+    \begin{cadrefig}
+      \centering
+      \includegraphics[width=\linewidth, height=5.45cm, keepaspectratio]{app_05_simulateur.png}
+    \end{cadrefig}
+  \end{column}
+  \begin{column}{0.365\textwidth}
+    \begin{carte}[NavyEHTP]{Fonctionnement temps r\'eel}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{6pt}
+        \item \textbf{Entr\'ee utilisateur :} Coordonn\'ees (lat, lon) ou s\'election directe d'un top spot SIG.
+        \item \textbf{Calcul spatial plan :} \texttt{calculer\_features\_point()} mesure densit\'es 500 m et distances exactes.
+        \item \textbf{Inf\'erence Pipeline :} Appel de \texttt{best\_pipeline.joblib} (ex. 92,2 \% vs m\'ediane ville 95,0 \%).
+        \item \textbf{Communication honn\^ete :} Affichage explicite de l'erreur moyenne ($\pm 4{,}62$ pts CV5).
+      \end{itemize}
+    \end{carte}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12 : CONCLUSION & PERSPECTIVES
+% ==============================================================================
+\setrubrique{7. Conclusion \& Perspectives}
+\begin{frame}{Limites identifi\'ees, pistes d'\'evolution et synth\`ese}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.315\textwidth}
+    \begin{cartealete}[AmberAccent]{Limites actuelles}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Couverture \& appariement :} 9,1 \% des fiches Glovo localis\'ees avec certitude (aucune position invent\'ee).
+        \item \textbf{Donn\'ees internes absentes :} Pas d'avis textuels ni de prix (blocage TripAdvisor HTTP 403).
+        \item \textbf{D\'emographie \& limites :} Raster WorldPop absent ; bo\^ites rectangulaires simples par ville.
+      \end{itemize}
+    \end{cartealete}
+  \end{column}
+  \begin{column}{0.315\textwidth}
+    \begin{carte}[TealSIG]{Perspectives concr\`etes}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Donn\'ees socio-d\'emographiques :} Int\'egrer WorldPop 100 m (\texttt{05\_add\_population.py}) ou le RGPH HCP.
+        \item \textbf{NLP \& gamme de prix :} Analyser les avis textuels depuis une source ouverte/partenaire autoris\'ee.
+        \item \textbf{SIG avanc\'e :} Limites communales officielles (HCP) et isochrones sur r\'eseau routier.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+  \begin{column}{0.33\textwidth}
+    \begin{carte}[NavyEHTP]{Conclusion g\'en\'erale}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Rigueur CRISP-DM :} Z\'ero donn\'ee invent\'ee, z\'ero fuite de donn\'ees, r\'esultats reproductibles.
+        \item \textbf{Valeur m\'etier r\'eelle :} Preuve exp\'erimentale des limites du ML spatial pur $\rightarrow$ outil SIG op\'erationnel.
+        \item \textbf{Livrables complets :} Donn\'ees v\'erifi\'ees, mod\`ele SHAP, rapport PDF et application 5 pages.
+      \end{itemize}
+    \end{carte}
+  \end{column}
+\end{columns}
+
+\vspace{0.35cm}
+\begin{tcolorbox}[enhanced, colback=NavyEHTP, colframe=NavyEHTP, arc=3pt, top=7pt, bottom=7pt]
+  \centering\small\bfseries\color{white}
+  Merci pour votre attention --- Questions \& D\'emonstration en direct (RestauMap Maroc)
+\end{tcolorbox}
+\end{frame}
+
+\end{document}

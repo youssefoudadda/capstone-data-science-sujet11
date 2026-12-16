@@ -1,4 +1,4 @@
-﻿# Offre de restauration et choix d’implantation • Sujet 11
+# Offre de restauration et choix d’implantation • Sujet 11
 
 **École Hassania des Travaux Publics (EHTP) · 2ème Année GIS · Module Data Science**  
 **Binôme :** Youssef Oudadda & Hiba Farchi · **Encadrant :** Pr. Abdelhamid FADIL  
@@ -13,15 +13,15 @@
    - **Glovo Maroc** : 5 826 observations brutes consolidées en **3 491 URL distinctes**, dont **2 727 notes `note_pct` cohérentes** (aucun avis individuel exposé).
    - **OpenStreetMap (Geofabrik)** : **9 107 établissements** (points + polygones, 81 doublons retirés) et **4 285 POI** (universités/collèges et pôles d’activité), sous licence **ODbL 1.0**.
    - **TripAdvisor** : bloqué en HTTP 403 (protection anti-bot, aucun contournement effectué).
-   - **Jeu géolocalisé noté (`restaurants_modelisation.csv`)** : **249 établissements** appariés sur **24 villes** (seuil $\ge 95/100$, marge $\ge 5$), zéro donnée inventée.
+   - **Jeu géolocalisé noté (`restaurants_modelisation.csv`)** : **249 établissements** appariés sur **24 villes** (seuil ≥ 95/100, marge ≥ 5), zéro donnée inventée.
 3. **Exploration (`src/analyse/01_eda.py`)** : 6 figures dans `rapport/figures/` et `models/eda_summary.json` (médiane `note_pct` = 93 %, effet plafond, corrélations de Spearman spatiales modestes).
 4. **Préparation & Modélisation (`src/analyse/02_modelisation.py`)** :
    - Variables strictement pré-ouverture encapsulées dans un `Pipeline` `scikit-learn` sans fuite de données (`32` colonnes après encodage).
    - 4 modèles ML (`Ridge`, `Random Forest`, `XGBoost`, `LightGBM`) comparés à 2 baselines naïves (`DummyRegressor` Médiane et Moyenne) en `KFold(5)` et `GroupKFold(ville)`.
-   - Meilleur modèle ML : **Random Forest** (`MAE CV5 = 4,619` pts, `RMSE = 7,433`, $R^2 = +0{,}0164$), face au **Naïf Médiane** (`MAE = 4,365` pts, écart relatif `-5,82 %`). Interprétation **SHAP** (`09_shap_importance.png`, `10_shap_beeswarm.png`).
+   - Meilleur modèle ML : **Random Forest** (`MAE CV5 = 4,619` pts, `RMSE = 7,430`, `R² = +0,0164`), face au **Naïf Médiane** (`MAE = 4,365` pts, écart relatif `-5,82 %`). Interprétation **SHAP** (`09_shap_importance.png`, `10_shap_beeswarm.png`).
 5. **Moteur SIG & Application Web (`src/analyse/recommandation_sig.py`, `app/streamlit_app.py`)** :
    - Application multipage **RestauMap Maroc** (Streamlit + PyDeck + Apache ECharts) en 5 pages : Vue d’ensemble, Carte de l’offre SIG, Recommandation d’implantation (grille 500 m + zones de chalandise), Modélisation & SHAP, Simulateur pré-ouverture.
-6. **Livrables finaux** : [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf) ([version Markdown](rapport/RAPPORT_FINAL_SUJET11.md)), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
+6. **Livrables finaux** : [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf) ([version Markdown](rapport/RAPPORT_FINAL_SUJET11.md)), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx), [PRESENTATION_SOUTENANCE_SUJET11.tex](rapport/PRESENTATION_SOUTENANCE_SUJET11.tex) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
 
 ---
 
@@ -43,6 +43,7 @@ Mon_projet/
 │   ├── RAPPORT_FINAL_SUJET11.pdf     # Rapport académique final (PDF)
 │   ├── RAPPORT_FINAL_SUJET11.md      # Version source Markdown
 │   ├── PRESENTATION_SOUTENANCE_SUJET11.pptx
+│   ├── PRESENTATION_SOUTENANCE_SUJET11.tex
 │   ├── note_de_cadrage.md
 │   ├── dictionnaire_collecte.md
 │   └── figures/                      # Graphiques EDA/CV/SHAP et captures de l'app
@@ -75,9 +76,13 @@ py -m venv venv
 # 4. Vérifier le pipeline ML, le moteur SIG et les 5 pages Streamlit
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 
-# 5. Lancer l'application web Streamlit
+# 5. Lancer l'application web Streamlit en local
 .\venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
+
+### Déploiement en ligne (Streamlit Community Cloud)
+- **URL de l’application déployée :** *(à compléter après déploiement sur [share.streamlit.io](https://share.streamlit.io/))*
+- **Fichier principal (Main file path) :** `app/streamlit_app.py` (dépôt `youssefoudadda/capstone-data-science-sujet11`, branche `main`).
 
 ---
 

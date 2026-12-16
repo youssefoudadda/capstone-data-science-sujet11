@@ -14,10 +14,15 @@ pipeline = utils.charger_modele()
 villes_dispo = sorted(modele["ville"].unique())
 idx_casa = villes_dispo.index("Casablanca") if "Casablanca" in villes_dispo else 0
 cats_osm = sorted(osm["categorie_osm"].unique())
+idx_resto = cats_osm.index("restaurant") if "restaurant" in cats_osm else 0
 cuisines_glovo = ["Non renseignée"] + sorted(modele["cuisine_principale"].dropna().unique())
 
-ville_sim = st.selectbox("Ville du projet", villes_dispo, index=idx_casa, key="sim_ville")
-grille = utils.calculer_grille_cachee(ville_sim, "restaurant", 0.35, 0.25, 0.20, 0.20)
+col_v, col_c = st.columns(2)
+ville_sim = col_v.selectbox("Ville du projet", villes_dispo, index=idx_casa, key="sim_ville")
+cat_in = col_c.selectbox("Catégorie OSM envisagée", cats_osm, index=idx_resto, key="sim_cat")
+
+cat_grille = "restaurant" if "restaurant" in cat_in else cat_in
+grille = utils.calculer_grille_cachee(ville_sim, cat_grille, 0.35, 0.25, 0.20, 0.20)
 
 options_pos = ["Saisie manuelle des coordonnées"]
 if not grille.empty:
@@ -27,16 +32,14 @@ if not grille.empty:
         )
 
 with st.form("form_simulation", border=True):
-    choix_pos = st.selectbox("Emplacement à évaluer", options_pos, key="sim_pos_choice")
+    choix_pos = st.selectbox("Emplacement à évaluer", options_pos, key=f"sim_pos_choice_{ville_sim}_{cat_grille}")
     c1, c2 = st.columns(2)
     default_lat = float(grille.iloc[0]["latitude"]) if not grille.empty else float(osm[osm["ville"] == ville_sim]["latitude"].mean())
     default_lon = float(grille.iloc[0]["longitude"]) if not grille.empty else float(osm[osm["ville"] == ville_sim]["longitude"].mean())
-    lat_in = c1.number_input("Latitude (WGS84)", min_value=27.0, max_value=36.5, value=default_lat, format="%.5f", key="sim_lat")
-    lon_in = c2.number_input("Longitude (WGS84)", min_value=-13.5, max_value=-0.9, value=default_lon, format="%.5f", key="sim_lon")
+    lat_in = c1.number_input("Latitude (WGS84)", min_value=27.0, max_value=36.5, value=default_lat, format="%.5f", key=f"sim_lat_{ville_sim}")
+    lon_in = c2.number_input("Longitude (WGS84)", min_value=-13.5, max_value=-0.9, value=default_lon, format="%.5f", key=f"sim_lon_{ville_sim}")
 
-    c3, c4 = st.columns(2)
-    cat_in = c3.selectbox("Catégorie OSM envisagée", cats_osm, index=cats_osm.index("restaurant") if "restaurant" in cats_osm else 0, key="sim_cat")
-    cuis_in = c4.selectbox("Cuisine Glovo (optionnelle)", cuisines_glovo, index=0, key="sim_cuis")
+    cuis_in = st.selectbox("Cuisine Glovo (optionnelle)", cuisines_glovo, index=0, key="sim_cuis")
 
     soumis = st.form_submit_button("Estimer la note Glovo (%)", type="primary", icon=":material/psychology:", width="stretch")
 
