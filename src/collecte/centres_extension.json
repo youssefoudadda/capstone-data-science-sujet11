@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "meknes",
+    "geonameid": "2542715",
+    "nom": "Meknes",
+    "lat": 33.89352,
+    "lon": -5.54727,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "kenitra",
+    "geonameid": "2544571",
+    "nom": "Kenitra",
+    "lat": 34.26101,
+    "lon": -6.5802,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "tetouan",
+    "geonameid": "2528910",
+    "nom": "Tétouan",
+    "lat": 35.57845,
+    "lon": -5.36837,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "oujda",
+    "geonameid": "2540483",
+    "nom": "Oujda",
+    "lat": 34.68139,
+    "lon": -1.90858,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "el-jadida",
+    "geonameid": "2550078",
+    "nom": "El Jadida",
+    "lat": 33.25682,
+    "lon": -8.50882,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "mohammedia",
+    "geonameid": "2542051",
+    "nom": "Mohammedia",
+    "lat": 33.68607,
+    "lon": -7.38298,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "safi",
+    "geonameid": "2537881",
+    "nom": "Safi",
+    "lat": 32.29939,
+    "lon": -9.23718,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "essaouira",
+    "geonameid": "2549263",
+    "nom": "Essaouira",
+    "lat": 31.5125,
+    "lon": -9.77,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "nador",
+    "geonameid": "2541479",
+    "nom": "Nador",
+    "lat": 35.16813,
+    "lon": -2.93352,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "beni-mellal",
+    "geonameid": "2555745",
+    "nom": "Beni Mellal",
+    "lat": 32.33725,
+    "lon": -6.34983,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "settat",
+    "geonameid": "2537406",
+    "nom": "Settat",
+    "lat": 33.00103,
+    "lon": -7.61662,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "khouribga",
+    "geonameid": "2544248",
+    "nom": "Khouribga",
+    "lat": 32.88108,
+    "lon": -6.9063,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "berrechid",
+    "geonameid": "2556272",
+    "nom": "Berrechid",
+    "lat": 33.26553,
+    "lon": -7.58754,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "berkane",
+    "geonameid": "2555467",
+    "nom": "Berkane",
+    "lat": 34.92,
+    "lon": -2.32,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "ouarzazate",
+    "geonameid": "2540850",
+    "nom": "Ouarzazate",
+    "lat": 30.91894,
+    "lon": -6.89341,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "larache",
+    "geonameid": "2543549",
+    "nom": "Larache",
+    "lat": 35.19321,
+    "lon": -6.15572,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "ifrane",
+    "geonameid": "2546917",
+    "nom": "Ifrane",
+    "lat": 33.52666,
+    "lon": -5.11019,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "chefchaouen",
+    "geonameid": "2553455",
+    "nom": "Chefchaouen",
+    "lat": 35.16878,
+    "lon": -5.2636,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "khemisset",
+    "geonameid": "2558470",
+    "nom": "Khemisset",
+    "lat": 33.82404,
+    "lon": -6.06627,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "bouznika",
+    "geonameid": "2553751",
+    "nom": "Bouznika",
+    "lat": 33.78942,
+    "lon": -7.15968,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "mdiq",
+    "geonameid": "2542898",
+    "nom": "Mdiq",
+    "lat": 35.68313,
+    "lon": -5.32871,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "bouskoura",
+    "geonameid": "2554006",
+    "nom": "Bouskoura",
+    "lat": 33.44976,
+    "lon": -7.65239,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "dar-bouazza",
+    "geonameid": "2552615",
+    "nom": "Dar Bouazza",
+    "lat": 33.51535,
+    "lon": -7.81677,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "ben-guerir",
+    "geonameid": "2556018",
+    "nom": "Ben Guerir",
+    "lat": 32.24088,
+    "lon": -7.95397,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  },
+  {
+    "slug": "tamesna",
+    "geonameid": "8299790",
+    "nom": "Tamesna",
+    "lat": 33.81809,
+    "lon": -6.91658,
+    "source": "GeoNames via geonamescache 3.0.2",
+    "date_collecte": "2026-12-13"
+  }
+]

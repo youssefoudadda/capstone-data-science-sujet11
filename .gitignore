@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+*.pbf
+*.zip
+data/raw/osm_maroc/
+data/raw/worldpop/
+logs/
+*cookie*
+*token*
+.env
+/src/collecte/glovo_cookie_modele.json
