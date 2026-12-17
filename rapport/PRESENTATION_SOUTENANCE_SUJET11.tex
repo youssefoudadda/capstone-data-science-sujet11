@@ -50,27 +50,28 @@
 % En-tete de diapositive
 \setbeamertemplate{frametitle}{%
   \nointerlineskip%
-  \begin{beamercolorbox}[wd=\paperwidth, ht=1.15cm, dp=0.18cm, leftskip=7mm, rightskip=7mm]{frametitle}%
-    \vspace*{1.5mm}%
-    {\scriptsize\bfseries\color{TealSIG}\MakeUppercase{\rubrique}}\\[-1pt]%
-    {\large\bfseries\color{NavyEHTP}\insertframetitle}%
-    \\[2pt]%
-    {\color{SoftBorder}\rule{\textwidth}{0.6pt}}%
+  \begin{beamercolorbox}[wd=\paperwidth, sep=0pt]{frametitle}%
+    \vspace*{2mm}%
+    \hspace*{7mm}\parbox{\dimexpr\paperwidth-14mm\relax}{%
+      {\scriptsize\bfseries\color{TealSIG}\MakeUppercase{\rubrique}}\\[1pt]%
+      {\large\bfseries\color{NavyEHTP}\insertframetitle}\\[2pt]%
+      {\color{SoftBorder}\rule{\linewidth}{0.6pt}}%
+    }%
+    \vspace*{1mm}%
   \end{beamercolorbox}%
 }
 
 % Pied de page
 \setbeamertemplate{footline}{%
   \leavevmode%
-  \hbox{%
-    \begin{beamercolorbox}[wd=\paperwidth, ht=0.55cm, dp=0.15cm, leftskip=7mm, rightskip=7mm]{footline}%
-      {\color{SoftBorder}\rule{\textwidth}{0.5pt}}\\[2pt]%
-      \scriptsize\color{MutedText}%
-      EHTP -- 2e ann\'ee GIS -- Capstone Data Science Sujet 11 -- Youssef Oudadda \& Hiba Farchi%
-      \hfill%
-      \textbf{\color{NavyEHTP}\insertframenumber{} / \inserttotalframenumber}%
-    \end{beamercolorbox}%
-  }%
+  \begin{beamercolorbox}[wd=\paperwidth, sep=0pt]{footline}%
+    \hspace*{7mm}\parbox{\dimexpr\paperwidth-14mm\relax}{%
+      {\color{SoftBorder}\rule{\linewidth}{0.5pt}}\\[2pt]%
+      {\scriptsize\color{MutedText}EHTP -- 2e ann\'ee GIS -- Capstone Data Science Sujet 11 -- Youssef Oudadda \& Hiba Farchi%
+      \hfill\textbf{\color{NavyEHTP}\insertframenumber{} / \inserttotalframenumber}}%
+    }%
+    \vspace*{1.8mm}%
+  \end{beamercolorbox}%
 }
 
 % Style des cartes tcolorbox
@@ -126,18 +127,18 @@
   % Bandeau superieur
   \fill[NavyEHTP] (current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
   \fill[TealSIG] ([yshift=-1.05cm]current page.north west) rectangle ([yshift=-1.14cm]current page.north east);
-  \node[anchor=west, text=white, font=\footnotesize\bfseries] at ([xshift=8mm, yshift=-0.52cm]current page.north west)
+  \node[anchor=west, text=white, font=\scriptsize\bfseries] at ([xshift=7mm, yshift=-0.52cm]current page.north west)
     {\'ECOLE HASSANIA DES TRAVAUX PUBLICS \textperiodcentered{} 2e ANN\'EE GIS \textperiodcentered{} MODULE DATA SCIENCE};
-  \node[anchor=east, text=AmberAccent!70!white, font=\footnotesize\bfseries] at ([xshift=-8mm, yshift=-0.52cm]current page.north east)
+  \node[anchor=east, text=AmberAccent!70!white, font=\scriptsize\bfseries] at ([xshift=-7mm, yshift=-0.52cm]current page.north east)
     {SOUTENANCE CAPSTONE};
   % Bandeau inferieur
   \fill[SoftBg] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
   \draw[SoftBorder, line width=0.6pt] ([yshift=1.0cm]current page.south west) -- ([yshift=1.0cm]current page.south east);
-  \node[anchor=west, text=NavyEHTP, font=\small\bfseries] at ([xshift=8mm, yshift=0.50cm]current page.south west)
+  \node[anchor=west, text=NavyEHTP, font=\footnotesize\bfseries] at ([xshift=7mm, yshift=0.50cm]current page.south west)
     {R\'ealis\'e par : Youssef Oudadda \& Hiba Farchi};
-  \node[anchor=center, text=SlateText, font=\small] at ([yshift=0.50cm]current page.south)
+  \node[anchor=center, text=SlateText, font=\footnotesize] at ([xshift=1.6cm, yshift=0.50cm]current page.south)
     {Encadrant : Pr. Abdelhamid Fadil};
-  \node[anchor=east, text=TealSIG, font=\small\bfseries] at ([xshift=-8mm, yshift=0.50cm]current page.south east)
+  \node[anchor=east, text=TealSIG, font=\footnotesize\bfseries] at ([xshift=-7mm, yshift=0.50cm]current page.south east)
     {D\'ecembre 2026};
 \end{tikzpicture}
 
@@ -151,30 +152,30 @@
 \vspace{0.35cm}
 \begin{columns}[T, onlytextwidth]
   \begin{column}{0.235\textwidth}
-    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+    \begin{tcolorbox}[enhanced, equal height group=kpi1, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=8pt, bottom=8pt]
       \centering
-      {\Large\bfseries\color{NavyEHTP} 3\,491 / 2\,727}\\[3pt]
+      {\large\bfseries\color{NavyEHTP} 3\,491 / 2\,727}\\[4pt]
       {\scriptsize\color{SlateText} Fiches Glovo (31 villes)}
     \end{tcolorbox}
   \end{column}
   \begin{column}{0.245\textwidth}
-    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+    \begin{tcolorbox}[enhanced, equal height group=kpi1, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=8pt, bottom=8pt]
       \centering
-      {\Large\bfseries\color{NavyEHTP} 9\,107 + 4\,285}\\[3pt]
+      {\large\bfseries\color{NavyEHTP} 9\,107 + 4\,285}\\[4pt]
       {\scriptsize\color{SlateText} Objets \& POI OpenStreetMap}
     \end{tcolorbox}
   \end{column}
   \begin{column}{0.235\textwidth}
-    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=AmberAccent, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+    \begin{tcolorbox}[enhanced, equal height group=kpi1, colback=SoftBg, colframe=AmberAccent, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=8pt, bottom=8pt]
       \centering
-      {\Large\bfseries\color{NavyEHTP} 249}\\[3pt]
+      {\large\bfseries\color{NavyEHTP} 249}\\[4pt]
       {\scriptsize\color{SlateText} Fiches certifi\'ees \& mod\'elis\'ees}
     \end{tcolorbox}
   \end{column}
   \begin{column}{0.235\textwidth}
-    \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=7pt, bottom=7pt]
+    \begin{tcolorbox}[enhanced, equal height group=kpi1, colback=SoftBg, colframe=TealSIG, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=8pt, bottom=8pt]
       \centering
-      {\Large\bfseries\color{NavyEHTP} 5 pages}\\[3pt]
+      {\large\bfseries\color{NavyEHTP} 5 pages}\\[4pt]
       {\scriptsize\color{SlateText} Application SIG RestauMap Maroc}
     \end{tcolorbox}
   \end{column}
@@ -209,12 +210,12 @@
   \end{column}
 \end{columns}
 
-\vspace{0.45cm}
+\vspace{0.25cm}
 \begin{center}
 \begin{tikzpicture}[
   node distance=0.20cm,
   phase/.style={rectangle, rounded corners=3pt, draw=NavyEHTP, fill=SoftBg,
-                minimum width=2.14cm, minimum height=1.65cm, align=center, font=\scriptsize}
+                minimum width=2.14cm, minimum height=1.45cm, align=center, font=\scriptsize}
 ]
   \node[phase] (p1) {\textbf{\color{TealSIG} 1. M\'etier}\\[3pt] Note de cadrage\\ \& crit\`ere relatif};
   \node[phase, right=of p1] (p2) {\textbf{\color{TealSIG} 2. Collecte}\\[3pt] Glovo, OSM ODbL\\ \& refus HTTP 403};
@@ -234,7 +235,7 @@
 % ==============================================================================
 \setrubrique{2. Collecte des donn\'ees}
 \begin{frame}{Sources h\'et\'erog\`enes, \'ethique et refus de toute donn\'ee invent\'ee}
-\footnotesize
+\scriptsize
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -251,7 +252,7 @@
 \end{tabular}
 \end{center}
 
-\vspace{0.25cm}
+\vspace{0.15cm}
 \begin{columns}[T, onlytextwidth]
   \begin{column}{0.57\textwidth}
     \begin{carte}[NavyEHTP]{Principes de rigueur}
@@ -282,11 +283,12 @@
 \begin{frame}{Effet plafond de la cible \texttt{note\_pct} et repr\'esentativit\'e}
 \begin{center}
   \begin{cadrefig}
-    \includegraphics[width=0.90\textwidth, height=3.55cm, keepaspectratio]{01_distribution_note_pct.png}
+    \centering
+    \includegraphics[width=0.90\textwidth, height=3.05cm, keepaspectratio]{01_distribution_note_pct.png}
   \end{cadrefig}
 \end{center}
 
-\vspace{0.12cm}
+\vspace{0.02cm}
 \begin{carte}[NavyEHTP]{Chiffres cl\'es de l'EDA}
   \scriptsize
   \begin{minipage}[t]{0.48\linewidth}
@@ -342,12 +344,12 @@
       \scriptsize
       Normalisation textuelle + RapidFuzz $\ge 95/100$ et marge $\ge 5$ pts ; exclusion des cha\^ines ambigu\"es $\rightarrow$ \textbf{249 fiches certifi\'ees (9,1 \%)}.
     \end{carte}
-    \vspace{0.12cm}
+    \vspace{0.08cm}
     \begin{carte}[TealSIG]{2. Variables SIG (plan local + \texttt{cKDTree})}
       \scriptsize
       Densit\'es dans 500 m (toutes cat\'egories \& m\^eme cat\'egorie, hors \'etablissement lui-m\^eme) et distances centre, universit\'e, p\^ole d'activit\'e.
     \end{carte}
-    \vspace{0.12cm}
+    \vspace{0.08cm}
     \begin{carte}[AmberAccent]{3. Z\'ero fuite de donn\'ees}
       \scriptsize
       Exclusion totale de \texttt{nombre\_avis\_min}, \texttt{rang} et \texttt{secteurs\_observes}. Pipeline \texttt{scikit-learn} (m\'ediane + \texttt{StandardScaler} + \texttt{OneHot} $\rightarrow$ 32 col.).
@@ -356,7 +358,7 @@
   \begin{column}{0.44\textwidth}
     \begin{cadrefig}
       \centering
-      \includegraphics[width=\linewidth, height=4.75cm, keepaspectratio]{05_matrice_correlation.png}
+      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{05_matrice_correlation.png}
     \end{cadrefig}
     \vspace{2pt}
     {\scriptsize\centering \textbf{\color{NavyEHTP} Corr\'elations de Spearman avec \texttt{note\_pct} (faibles)}\\
@@ -372,7 +374,7 @@
 \begin{frame}{Comparaison de 6 approches en perte L1/robuste (KFold \& GroupKFold)}
 \begin{columns}[T, onlytextwidth]
   \begin{column}{0.495\textwidth}
-    \scriptsize
+    \scriptsize\setlength{\tabcolsep}{4pt}
     \begin{tabular}{@{}lccc@{}}
     \toprule
     \rowcolor{NavyEHTP}
@@ -391,8 +393,8 @@
     \bottomrule
     \end{tabular}
 
-    \vspace{0.25cm}
-    \begin{carte}[TealSIG]{D\'epassement de la baseline en perte L1 (+0,55 \%)}
+    \vspace{0.2cm}
+    \begin{carte}[TealSIG]{D\'epassement en perte L1 (+0,55 \%)}
       \scriptsize
       En perte L1, les 4 mod\`eles battent la m\'ediane en MAE CV5. \textbf{Random Forest (L1)} est retenu car il domine sur les 6 m\'etriques (RMSE 7,354, $R^2$ +0,0364, GroupCV 4,353), mais le gain mod\'er\'e confirme l'importance du SIG.
     \end{carte}
@@ -415,19 +417,19 @@
   \begin{column}{0.51\textwidth}
     \begin{cadrefig}
       \centering
-      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{09_shap_importance.png}
+      \includegraphics[width=\linewidth, height=3.85cm, keepaspectratio]{09_shap_importance.png}
     \end{cadrefig}
   \end{column}
   \begin{column}{0.465\textwidth}
     \begin{cadrefig}
       \centering
-      \includegraphics[width=\linewidth, height=4.45cm, keepaspectratio]{10_shap_beeswarm.png}
+      \includegraphics[width=\linewidth, height=3.85cm, keepaspectratio]{10_shap_beeswarm.png}
     \end{cadrefig}
   \end{column}
 \end{columns}
 
-\vspace{0.22cm}
-\begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=5pt, bottom=5pt]
+\vspace{0.10cm}
+\begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=4pt, bottom=4pt]
   \scriptsize
   \textbf{\color{NavyEHTP} Top 3 SHAP (Random Forest L1) :} Ratio m\^eme cat\'egorie 500 m (\textbf{1,10 pts}), Proximit\'e centre $1/(1+d)$ (\textbf{0,43 pts}) et Distance centre-ville (\textbf{0,36 pts}) $\rightarrow$ puisque la localisation structure l'environnement concurrentiel mais pas la note intrins\`eque, la valeur m\'etier repose sur le \textbf{moteur d'implantation SIG}.
 \end{tcolorbox}
@@ -463,7 +465,7 @@
   \begin{column}{0.61\textwidth}
     \begin{cadrefig}
       \centering
-      \includegraphics[width=\linewidth, height=5.45cm, keepaspectratio]{app_03_implantation.png}
+      \includegraphics[width=\linewidth, height=5.10cm, keepaspectratio]{app_03_implantation.png}
     \end{cadrefig}
   \end{column}
   \begin{column}{0.365\textwidth}
@@ -489,7 +491,7 @@
   \begin{column}{0.61\textwidth}
     \begin{cadrefig}
       \centering
-      \includegraphics[width=\linewidth, height=5.45cm, keepaspectratio]{app_05_simulateur.png}
+      \includegraphics[width=\linewidth, height=5.10cm, keepaspectratio]{app_05_simulateur.png}
     \end{cadrefig}
   \end{column}
   \begin{column}{0.365\textwidth}
@@ -498,7 +500,7 @@
       \begin{itemize}\setlength\itemsep{6pt}
         \item \textbf{Entr\'ee utilisateur :} Coordonn\'ees (lat, lon) ou s\'election directe d'un top spot SIG.
         \item \textbf{Calcul spatial plan :} \texttt{calculer\_features\_point()} mesure densit\'es 500 m et distances exactes.
-        \item \textbf{Inf\'erence Pipeline :} Appel de \texttt{best\_pipeline.joblib} (ex. 92,2 \% vs m\'ediane ville 95,0 \%).
+        \item \textbf{Inf\'erence Pipeline :} Appel de \texttt{best\_pipeline.joblib} (\texttt{Random Forest L1} pr\'e-ouverture).
         \item \textbf{Communication honn\^ete :} Affichage explicite de l'erreur moyenne ($\pm 4{,}34$ pts CV5).
       \end{itemize}
     \end{carte}
@@ -513,39 +515,39 @@
 \begin{frame}{Limites identifi\'ees, pistes d'\'evolution et synth\`ese}
 \begin{columns}[T, onlytextwidth]
   \begin{column}{0.315\textwidth}
-    \begin{cartealete}[AmberAccent]{Limites actuelles}
+    \begin{tcolorbox}[enhanced, equal height group=conc12, colback=SoftAmber!35!white, colframe=AmberAccent, boxrule=0.7pt, arc=2.5pt, left=5pt, right=5pt, top=3.5pt, bottom=3.5pt, fonttitle=\bfseries\small, coltitle=white, colbacktitle=AmberAccent, title={Limites actuelles}]
       \scriptsize
-      \begin{itemize}\setlength\itemsep{5pt}
+      \begin{itemize}\setlength\itemsep{2.5pt}
         \item \textbf{Couverture \& appariement :} 9,1 \% des fiches Glovo localis\'ees avec certitude (aucune position invent\'ee).
         \item \textbf{Donn\'ees internes absentes :} Pas d'avis textuels ni de prix (blocage TripAdvisor HTTP 403).
         \item \textbf{D\'emographie \& limites :} Raster WorldPop absent ; bo\^ites rectangulaires simples par ville.
       \end{itemize}
-    \end{cartealete}
+    \end{tcolorbox}
   \end{column}
   \begin{column}{0.315\textwidth}
-    \begin{carte}[TealSIG]{Perspectives concr\`etes}
+    \begin{tcolorbox}[enhanced, equal height group=conc12, colback=SoftBg, colframe=TealSIG, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3.5pt, bottom=3.5pt, fonttitle=\bfseries\small, coltitle=white, colbacktitle=TealSIG, title={Perspectives concr\`etes}]
       \scriptsize
-      \begin{itemize}\setlength\itemsep{5pt}
+      \begin{itemize}\setlength\itemsep{2.5pt}
         \item \textbf{Donn\'ees socio-d\'emographiques :} Int\'egrer WorldPop 100 m (\texttt{05\_add\_population.py}) ou le RGPH HCP.
         \item \textbf{NLP \& gamme de prix :} Analyser les avis textuels depuis une source ouverte/partenaire autoris\'ee.
         \item \textbf{SIG avanc\'e :} Limites communales officielles (HCP) et isochrones sur r\'eseau routier.
       \end{itemize}
-    \end{carte}
+    \end{tcolorbox}
   \end{column}
   \begin{column}{0.33\textwidth}
-    \begin{carte}[NavyEHTP]{Conclusion g\'en\'erale}
+    \begin{tcolorbox}[enhanced, equal height group=conc12, colback=SoftBg, colframe=NavyEHTP, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3.5pt, bottom=3.5pt, fonttitle=\bfseries\small, coltitle=white, colbacktitle=NavyEHTP, title={Conclusion g\'en\'erale}]
       \scriptsize
-      \begin{itemize}\setlength\itemsep{5pt}
+      \begin{itemize}\setlength\itemsep{2.5pt}
         \item \textbf{Rigueur CRISP-DM :} Z\'ero donn\'ee invent\'ee, z\'ero fuite de donn\'ees, r\'esultats reproductibles.
-        \item \textbf{Valeur m\'etier r\'eelle :} Preuve exp\'erimentale des limites du ML spatial pur $\rightarrow$ outil SIG op\'erationnel.
+        \item \textbf{Valeur m\'etier r\'eelle :} Mod\`ele L1 coh\'erent mais limit\'e sans menus $\rightarrow$ outil SIG op\'erationnel.
         \item \textbf{Livrables complets :} Donn\'ees v\'erifi\'ees, mod\`ele SHAP, rapport PDF et application 5 pages.
       \end{itemize}
-    \end{carte}
+    \end{tcolorbox}
   \end{column}
 \end{columns}
 
-\vspace{0.35cm}
-\begin{tcolorbox}[enhanced, colback=NavyEHTP, colframe=NavyEHTP, arc=3pt, top=7pt, bottom=7pt]
+\vspace{0.12cm}
+\begin{tcolorbox}[enhanced, colback=NavyEHTP, colframe=NavyEHTP, arc=3pt, top=4.5pt, bottom=4.5pt]
   \centering\small\bfseries\color{white}
   Merci pour votre attention --- Questions \& D\'emonstration en direct (RestauMap Maroc)
 \end{tcolorbox}
