@@ -68,7 +68,7 @@ Ce projet répond à une **double problématique** :
 
 - **Critères Data / Modélisation :**
   - Jeu de données propre, traçable et documenté (`0` valeur inventée, aucune fuite de données dans le `Pipeline` `scikit-learn`).
-  - Au moins **3 modèles** comparés (`Ridge`, `Random Forest`, `XGBoost`, `LightGBM`) avec validation croisée `KFold(5)` et spatiale `GroupKFold(5)` par ville.
+  - Au moins **3 modèles** comparés en perte L1/robuste (`Huber (L1/L2)`, `Random Forest (L1)`, `XGBoost (L1)`, `LightGBM (L1)`) avec validation croisée `KFold(5)` et spatiale `GroupKFold(5)` par ville.
   - Évaluation **relative** par rapport aux baselines naïves entraînées sur les mêmes plis (`DummyRegressor` médiane et moyenne) en MAE, RMSE et $R^2$ (indispensable vu la forte concentration de `note_pct` autour de la médiane de 93 %).
   - Interprétation des prédictions via l'importance des variables et les valeurs **SHAP**.
 - **Critères Applicatifs :**

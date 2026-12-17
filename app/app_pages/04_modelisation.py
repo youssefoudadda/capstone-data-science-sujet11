@@ -19,14 +19,25 @@ c4.metric(
     help="Un gain négatif signifie que le modèle spatial ne bat pas la médiane naïve en MAE.",
 )
 
-st.warning(
-    f"Sur les seules variables géographiques pré-ouverture (n = {mod['n_observations']}), aucun modèle ne bat nettement "
-    f"la baseline Naïf (Médiane) en MAE ({mod['mae_naif_mediane_cv5']:.3f} vs {mod['mae_meilleur_cv5']:.3f} points). "
-    "Cela démontre honnêtement que la satisfaction client dépend surtout de facteurs internes non observés avant ouverture "
-    "(qualité des plats, prix, service), absents sans données TripAdvisor/menus.",
-    title="Constat scientifique important",
-    icon=":material/science:",
-)
+if float(mod["gain_relatif_vs_mediane_pct"]) > 0:
+    st.info(
+        f"En optimisant la perte L1/robuste adaptée à l'asymétrie des notes (médiane à 93 %), "
+        f"les modèles ML surpassent la baseline Naïf (Médiane) en MAE CV5 ({mod['mae_meilleur_cv5']:.3f} vs "
+        f"{mod['mae_naif_mediane_cv5']:.3f} pts, soit {mod['gain_relatif_vs_mediane_pct']:+.2f} %). "
+        f"Le gain reste toutefois modeste sur les seules variables spatiales pré-ouverture (n = {mod['n_observations']}), "
+        "ce qui confirme le poids dominant de la qualité culinaire et du prix (absents sans avis/menus).",
+        title="Constat scientifique : gain L1 vs limites spatiales",
+        icon=":material/science:",
+    )
+else:
+    st.warning(
+        f"Sur les seules variables géographiques pré-ouverture (n = {mod['n_observations']}), aucun modèle ne bat nettement "
+        f"la baseline Naïf (Médiane) en MAE ({mod['mae_naif_mediane_cv5']:.3f} vs {mod['mae_meilleur_cv5']:.3f} points). "
+        "Cela démontre honnêtement que la satisfaction client dépend surtout de facteurs internes non observés avant ouverture "
+        "(qualité des plats, prix, service), absents sans données TripAdvisor/menus.",
+        title="Constat scientifique important",
+        icon=":material/science:",
+    )
 
 with st.container(border=True):
     st.subheader("Comparaison des MAE (KFold 5 plis vs GroupKFold par ville)")

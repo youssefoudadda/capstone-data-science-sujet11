@@ -57,7 +57,10 @@ def charger_modele():
         df = pd.read_csv(DATA_PROCESSED / "restaurants_modelisation.csv")
         X = mod_02.construire_features_pre_ouverture(df)
         y = pd.to_numeric(df["note_pct"], errors="coerce")
-        pipe = mod_02.definir_modeles()["Random Forest"]
+        summary = json.loads((MODELS_DIR / "modeling_summary.json").read_text(encoding="utf-8"))
+        nom_modele = summary.get("meilleur_modele", "XGBoost (L1)")
+        modeles = mod_02.definir_modeles()
+        pipe = modeles.get(nom_modele, next(iter(modeles.values())))
         pipe.fit(X, y)
         return pipe
 

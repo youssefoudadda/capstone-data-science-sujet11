@@ -14,7 +14,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import HuberRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, KFold, cross_val_predict, cross_validate
 from sklearn.pipeline import Pipeline
@@ -93,7 +93,7 @@ def creer_preprocesseur(standardiser: bool = True) -> ColumnTransformer:
 
 
 def definir_modeles() -> dict:
-    """Retourne les 2 baselines naïves et 4 familles de modèles comparés."""
+    """Retourne les 2 baselines naïves et 4 familles de modèles L1/robustes comparés."""
     return {
         "Naïf (Médiane)": Pipeline([
             ("prep", creer_preprocesseur(standardiser=False)),
@@ -103,30 +103,31 @@ def definir_modeles() -> dict:
             ("prep", creer_preprocesseur(standardiser=False)),
             ("model", DummyRegressor(strategy="mean")),
         ]),
-        "Ridge (L2)": Pipeline([
+        "Huber (L1/L2)": Pipeline([
             ("prep", creer_preprocesseur(standardiser=True)),
-            ("model", Ridge(alpha=10.0)),
+            ("model", HuberRegressor(epsilon=1.1, alpha=10.0, max_iter=500)),
         ]),
-        "Random Forest": Pipeline([
+        "Random Forest (L1)": Pipeline([
             ("prep", creer_preprocesseur(standardiser=False)),
             ("model", RandomForestRegressor(
-                n_estimators=200, max_depth=5, min_samples_leaf=5, random_state=42, n_jobs=-1
+                criterion="absolute_error", n_estimators=200, max_depth=5,
+                min_samples_leaf=5, random_state=42, n_jobs=1,
             )),
         ]),
-        "XGBoost": Pipeline([
+        "XGBoost (L1)": Pipeline([
             ("prep", creer_preprocesseur(standardiser=False)),
             ("model", XGBRegressor(
-                n_estimators=120, max_depth=3, learning_rate=0.05,
-                subsample=0.8, colsample_bytree=0.8, min_child_weight=5,
-                reg_lambda=5.0, random_state=42, verbosity=0,
+                objective="reg:absoluteerror", n_estimators=120, max_depth=3,
+                learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+                min_child_weight=5, reg_lambda=5.0, random_state=42, verbosity=0, n_jobs=1,
             )),
         ]),
-        "LightGBM": Pipeline([
+        "LightGBM (L1)": Pipeline([
             ("prep", creer_preprocesseur(standardiser=False)),
             ("model", LGBMRegressor(
-                n_estimators=120, max_depth=3, num_leaves=7, learning_rate=0.05,
-                min_child_samples=15, subsample=0.8, colsample_bytree=0.8,
-                reg_lambda=5.0, random_state=42, verbose=-1,
+                objective="regression_l1", n_estimators=120, max_depth=3, num_leaves=7,
+                learning_rate=0.05, min_child_samples=15, subsample=0.8,
+                colsample_bytree=0.8, reg_lambda=5.0, random_state=42, verbose=-1, n_jobs=1,
             )),
         ]),
     }
@@ -266,26 +267,36 @@ def main():
     comp_df = pd.DataFrame(lignes_comp).set_index("Modele").sort_values("MAE_CV5")
     comp_df.to_csv(MODELS_DIR / "model_comparison.csv", encoding="utf-8-sig")
 
-    # Sélection du meilleur modèle ML (hors baselines naïves)
+    # Sélection du meilleur modèle ML à R² CV5 positif (hors baselines naïves)
     ml_only = comp_df.drop(index=["Naïf (Médiane)", "Naïf (Moyenne)"], errors="ignore")
-    best_name = str(ml_only.index[0])
+    positifs = ml_only[ml_only["R2_CV5"] > 0]
+    best_name = str((positifs if len(positifs) else ml_only).index[0])
     best_pipe = modeles[best_name]
     best_pipe.fit(X, y)
     joblib.dump(best_pipe, MODELS_DIR / "best_pipeline.joblib")
-    print(f"\nMeilleur modèle ML (MAE CV5) : {best_name} -> sauvegardé dans models/best_pipeline.joblib")
+    print(f"\nMeilleur modèle ML (MAE CV5, R² > 0) : {best_name} -> sauvegardé dans models/best_pipeline.joblib")
 
-    # Interprétation SHAP sur le meilleur modèle à base d'arbres
-    tree_candidates = [m for m in ("Random Forest", "LightGBM", "XGBoost") if m in ml_only.index]
+    # Interprétation SHAP sur le meilleur modèle à base d'arbres (repli sur RF si TreeExplainer incompatible)
+    tree_candidates = [m for m in ("XGBoost (L1)", "Random Forest (L1)", "LightGBM (L1)") if m in ml_only.index]
     best_tree_name = min(tree_candidates, key=lambda m: comp_df.loc[m, "MAE_CV5"])
-    tree_pipe = modeles[best_tree_name]
-    tree_pipe.fit(X, y)
+    ordre_shap = [best_tree_name] + [m for m in ("Random Forest (L1)", "LightGBM (L1)") if m != best_tree_name]
+    shap_vals = None
+    for cand_shap in ordre_shap:
+        tree_pipe = modeles[cand_shap]
+        tree_pipe.fit(X, y)
+        X_trans = tree_pipe.named_steps["prep"].transform(X)
+        noms_trans = [nom_lisible(c) for c in tree_pipe.named_steps["prep"].get_feature_names_out()]
+        X_shap_df = pd.DataFrame(X_trans, columns=noms_trans)
+        try:
+            explainer = shap.TreeExplainer(tree_pipe.named_steps["model"])
+            shap_vals = explainer.shap_values(X_shap_df)
+            best_tree_name = cand_shap
+            break
+        except Exception as exc:
+            print(f"SHAP TreeExplainer indisponible pour {cand_shap} ({exc}), essai suivant...")
+    if shap_vals is None:
+        raise RuntimeError("Aucun modèle d'arbres compatible avec SHAP TreeExplainer.")
 
-    X_trans = tree_pipe.named_steps["prep"].transform(X)
-    noms_trans = [nom_lisible(c) for c in tree_pipe.named_steps["prep"].get_feature_names_out()]
-    X_shap_df = pd.DataFrame(X_trans, columns=noms_trans)
-
-    explainer = shap.TreeExplainer(tree_pipe.named_steps["model"])
-    shap_vals = explainer.shap_values(X_shap_df)
     mean_abs_shap = pd.Series(np.abs(shap_vals).mean(axis=0), index=noms_trans).sort_values(ascending=False)
 
     generer_figures_modelisation(

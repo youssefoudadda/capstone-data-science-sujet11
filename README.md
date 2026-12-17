@@ -17,8 +17,8 @@
 3. **Exploration (`src/analyse/01_eda.py`)** : 6 figures dans `rapport/figures/` et `models/eda_summary.json` (médiane `note_pct` = 93 %, effet plafond, corrélations de Spearman spatiales modestes).
 4. **Préparation & Modélisation (`src/analyse/02_modelisation.py`)** :
    - Variables strictement pré-ouverture encapsulées dans un `Pipeline` `scikit-learn` sans fuite de données (`32` colonnes après encodage).
-   - 4 modèles ML (`Ridge`, `Random Forest`, `XGBoost`, `LightGBM`) comparés à 2 baselines naïves (`DummyRegressor` Médiane et Moyenne) en `KFold(5)` et `GroupKFold(ville)`.
-   - Meilleur modèle ML : **Random Forest** (`MAE CV5 = 4,619` pts, `RMSE = 7,430`, `R² = +0,0164`), face au **Naïf Médiane** (`MAE = 4,365` pts, écart relatif `-5,82 %`). Interprétation **SHAP** (`09_shap_importance.png`, `10_shap_beeswarm.png`).
+   - 4 modèles ML en perte L1/robuste (`Huber (L1/L2)`, `Random Forest (L1)`, `XGBoost (L1)`, `LightGBM (L1)`) comparés à 2 baselines naïves (`DummyRegressor` Médiane et Moyenne) en `KFold(5)` et `GroupKFold(ville)`.
+   - Meilleur modèle ML généralisable (`R² > 0`) : **Random Forest (L1)** (`MAE CV5 = 4,341` pts, `RMSE = 7,354`, `R² = +0,0364`, `GroupKFold MAE = 4,353`), surpassant le **Naïf Médiane** (`MAE CV5 = 4,365` pts, `GroupKFold = 4,438`, soit `+0,55 %` en CV5 et `+1,92 %` en spatial). Interprétation **SHAP** (`09_shap_importance.png`, `10_shap_beeswarm.png`).
 5. **Moteur SIG & Application Web (`src/analyse/recommandation_sig.py`, `app/streamlit_app.py`)** :
    - Application multipage **RestauMap Maroc** (Streamlit + PyDeck + Apache ECharts) en 5 pages : Vue d’ensemble, Carte de l’offre SIG, Recommandation d’implantation (grille 500 m + zones de chalandise), Modélisation & SHAP, Simulateur pré-ouverture.
 6. **Livrables finaux** : [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf) ([version Markdown](rapport/RAPPORT_FINAL_SUJET11.md)), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx), [PRESENTATION_SOUTENANCE_SUJET11.tex](rapport/PRESENTATION_SOUTENANCE_SUJET11.tex) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).

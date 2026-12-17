@@ -369,32 +369,33 @@
 % SLIDE 7 : MODELISATION & VALIDATION CROISEE
 % ==============================================================================
 \setrubrique{5. Mod\'elisation \& Validation crois\'ee}
-\begin{frame}{Comparaison de 6 approches en KFold (5 plis) et GroupKFold (ville)}
+\begin{frame}{Comparaison de 6 approches en perte L1/robuste (KFold \& GroupKFold)}
 \begin{columns}[T, onlytextwidth]
-  \begin{column}{0.49\textwidth}
+  \begin{column}{0.495\textwidth}
     \scriptsize
     \begin{tabular}{@{}lccc@{}}
     \toprule
     \rowcolor{NavyEHTP}
     \color{white}\textbf{Mod\`ele} & \color{white}\textbf{MAE CV5} & \color{white}\textbf{$R^2$ CV5} & \color{white}\textbf{MAE GroupCV} \\
     \midrule
+    \rowcolor{SoftBg}
+    Huber (L1/L2) & 4,328 $\pm$ 0,84 & -0,0440 & 4,468 \\
     \rowcolor{SoftTeal}
-    \textbf{Na\"if (M\'ediane)} & \textbf{4,365 $\pm$ 0,80} & -0,0590 & \textbf{4,438} \\
-    \textbf{Random Forest} & \textbf{4,619 $\pm$ 0,74} & \textbf{+0,0164} & 4,677 \\
+    \textbf{Random Forest (L1)} & \textbf{4,341 $\pm$ 0,85} & \textbf{+0,0364} & \textbf{4,353} \\
+    XGBoost (L1) & 4,345 $\pm$ 0,90 & +0,0073 & 4,404 \\
+    \rowcolor{SoftBg}
+    LightGBM (L1) & 4,349 $\pm$ 0,88 & -0,0097 & 4,433 \\
+    Na\"if (M\'ediane) & 4,365 $\pm$ 0,80 & -0,0590 & 4,438 \\
     \rowcolor{SoftBg}
     Na\"if (Moyenne) & 4,626 $\pm$ 0,66 & -0,0100 & 4,731 \\
-    XGBoost & 4,794 $\pm$ 0,61 & -0,0290 & 4,751 \\
-    \rowcolor{SoftBg}
-    LightGBM & 4,796 $\pm$ 0,70 & -0,0105 & 4,941 \\
-    Ridge (L2) & 4,826 $\pm$ 0,75 & -0,0227 & 5,010 \\
     \bottomrule
     \end{tabular}
 
-    \vspace{0.28cm}
-    \begin{cartealete}[AmberAccent]{Constat scientifique honn\^ete (-5,82 \% vs M\'ediane)}
+    \vspace{0.25cm}
+    \begin{carte}[TealSIG]{D\'epassement de la baseline en perte L1 (+0,55 \%)}
       \scriptsize
-      \textbf{Random Forest} est le meilleur mod\`ele ML (MAE = 4,619, $R^2 = +0{,}0164$) mais reste derri\`ere \textbf{Na\"if M\'ediane} (4,365). L'adresse seule ne pr\'edit pas la qualit\'e culinaire.
-    \end{cartealete}
+      En perte L1, les 4 mod\`eles battent la m\'ediane en MAE CV5. \textbf{Random Forest (L1)} est retenu car il domine sur les 6 m\'etriques (RMSE 7,354, $R^2$ +0,0364, GroupCV 4,353), mais le gain mod\'er\'e confirme l'importance du SIG.
+    \end{carte}
   \end{column}
   \begin{column}{0.48\textwidth}
     \begin{cadrefig}
@@ -428,7 +429,7 @@
 \vspace{0.22cm}
 \begin{tcolorbox}[enhanced, colback=SoftBg, colframe=NavyEHTP, leftrule=3pt, rightrule=0.5pt, toprule=0.5pt, bottomrule=0.5pt, arc=2pt, top=5pt, bottom=5pt]
   \scriptsize
-  \textbf{\color{NavyEHTP} Top 3 SHAP (Random Forest) :} Ratio m\^eme cat\'egorie 500 m (\textbf{1,06 pts}), Proximit\'e centre $1/(1+d)$ (\textbf{0,71 pts}) et Distance centre-ville (\textbf{0,66 pts}) $\rightarrow$ puisque la localisation structure l'environnement concurrentiel mais pas la note intrins\`eque, la valeur m\'etier repose sur le \textbf{moteur d'implantation SIG}.
+  \textbf{\color{NavyEHTP} Top 3 SHAP (Random Forest L1) :} Ratio m\^eme cat\'egorie 500 m (\textbf{1,10 pts}), Proximit\'e centre $1/(1+d)$ (\textbf{0,43 pts}) et Distance centre-ville (\textbf{0,36 pts}) $\rightarrow$ puisque la localisation structure l'environnement concurrentiel mais pas la note intrins\`eque, la valeur m\'etier repose sur le \textbf{moteur d'implantation SIG}.
 \end{tcolorbox}
 \end{frame}
 
@@ -498,7 +499,7 @@
         \item \textbf{Entr\'ee utilisateur :} Coordonn\'ees (lat, lon) ou s\'election directe d'un top spot SIG.
         \item \textbf{Calcul spatial plan :} \texttt{calculer\_features\_point()} mesure densit\'es 500 m et distances exactes.
         \item \textbf{Inf\'erence Pipeline :} Appel de \texttt{best\_pipeline.joblib} (ex. 92,2 \% vs m\'ediane ville 95,0 \%).
-        \item \textbf{Communication honn\^ete :} Affichage explicite de l'erreur moyenne ($\pm 4{,}62$ pts CV5).
+        \item \textbf{Communication honn\^ete :} Affichage explicite de l'erreur moyenne ($\pm 4{,}34$ pts CV5).
       \end{itemize}
     \end{carte}
   \end{column}

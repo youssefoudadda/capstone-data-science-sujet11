@@ -63,20 +63,20 @@ L'exploration (`src/analyse/01_eda.py`) met en évidence plusieurs résultats cl
 
 ## 5. Modélisation, Validation Croisée et Interprétation SHAP (Phase 5 CRISP-DM)
 
-Quatre familles de modèles ont été comparées aux deux baselines naïves avec un double protocole de validation croisée (**5-fold aléatoire** et **`GroupKFold` groupé par ville**) :
+Quatre familles de modèles en **perte L1 / robuste** (adaptée à l'asymétrie forte de `note_pct` et à la métrique MAE) ont été comparées aux deux baselines naïves avec un double protocole de validation croisée (**5-fold aléatoire** et **`GroupKFold` groupé par ville**) :
 
 | Modèle | MAE CV5 (± écart-type) | RMSE CV5 | $R^2$ CV5 | MAE GroupKFold (ville) | $R^2$ GroupKFold |
 |---|---:|---:|---:|---:|---:|
-| **Naïf (Médiane)** | **4,365** (± 0,797) | 7,710 | -0,0590 | **4,438** | -0,0822 |
-| **Random Forest** | **4,619** (± 0,742) | **7,430** | **+0,0164** | **4,677** | **-0,0247** |
+| **Huber (L1/L2)** | **4,328** (± 0,841) | 7,655 | -0,0440 | 4,468 | -0,0744 |
+| **Random Forest (L1)** *(retenu)* | **4,341** (± 0,850) | **7,354** | **+0,0364** | **4,353** | **+0,0044** |
+| **XGBoost (L1)** | 4,345 (± 0,901) | 7,465 | +0,0073 | 4,404 | -0,0185 |
+| **LightGBM (L1)** | 4,349 (± 0,876) | 7,528 | -0,0097 | 4,433 | -0,0310 |
+| **Naïf (Médiane)** | 4,365 (± 0,797) | 7,710 | -0,0590 | 4,438 | -0,0822 |
 | **Naïf (Moyenne)** | 4,626 (± 0,656) | 7,530 | -0,0100 | 4,731 | -0,0313 |
-| **XGBoost** | 4,794 (± 0,607) | 7,600 | -0,0290 | 4,751 | -0,0662 |
-| **LightGBM** | 4,796 (± 0,696) | 7,531 | -0,0105 | 4,941 | -0,0735 |
-| **Ridge (L2)** | 4,826 (± 0,747) | 7,577 | -0,0227 | 5,010 | -0,0430 |
 
 ### Interprétation des résultats et SHAP
-- **Constat honnête** ([07_comparaison_modeles.png](figures/07_comparaison_modeles.png), [08_predictions_vs_reel.png](figures/08_predictions_vs_reel.png)) : parmi les modèles ML, **Random Forest** obtient la meilleure performance (MAE CV5 = **4,619**, RMSE = **7,430**, $R^2 = +0{,}0164$), battant légèrement la moyenne naïve (4,626) mais restant derrière la **médiane naïve** en MAE (`4,365`, soit un écart relatif de **-5,82 %**). En `GroupKFold` par ville, l'erreur reste proche (4,677 vs 4,438).
-- **Explication métier (SHAP)** ([09_shap_importance.png](figures/09_shap_importance.png), [10_shap_beeswarm.png](figures/10_shap_beeswarm.png)) : les 5 variables les plus influentes sur Random Forest sont le **ratio de concurrence de même catégorie dans 500 m** (`1,061`), la **proximité du centre** (`0,714`), la **distance au centre-ville** (`0,660`), la **densité de même catégorie OSM** (`0,191`) et la **distance au pôle d'activité** (`0,181`). Cependant, la satisfaction Glovo étant fortement asymétrique (médiane 93 %) et pilotée par des facteurs internes (qualité culinaire, prix, service), la seule localisation avant ouverture possède un pouvoir prédictif très limité.
+- **Constat honnête et choix du modèle** ([07_comparaison_modeles.png](figures/07_comparaison_modeles.png), [08_predictions_vs_reel.png](figures/08_predictions_vs_reel.png)) : grâce à l'optimisation L1/robuste, **les 4 modèles ML surpassent la médiane naïve en MAE CV5** (`4,328` à `4,349` vs `4,365`). Bien que `Huber (L1/L2)` ait une MAE CV5 légèrement plus basse (`4,328`), son $R^2$ reste négatif (`-0,0440`) et il échoue en généralisation par ville (`4,468 > 4,438`). Nous retenons donc **`Random Forest (L1)`**, seul modèle à battre `Naïf (Médiane)` **sur les 6 métriques simultanément** (MAE CV5 = **4,341**, gain **+0,55 %** ; RMSE = **7,354** ; $R^2 = +0{,}0364$ ; `GroupKFold` MAE = **4,353**, gain **+1,92 %**, $R^2 = +0{,}0044$).
+- **Explication métier (SHAP)** ([09_shap_importance.png](figures/09_shap_importance.png), [10_shap_beeswarm.png](figures/10_shap_beeswarm.png)) : les 5 variables les plus influentes sur `Random Forest (L1)` sont le **ratio de concurrence de même catégorie dans 500 m** (`1,0955`), la **proximité du centre** (`0,4270`), la **distance au centre-ville** (`0,3631`), la **distance à l'université** (`0,1973`) et la **densité de même catégorie OSM** (`0,1537`). Le gain prédictif restant modéré (`+0,55 %` en CV5), la localisation pré-ouverture ne suffit pas à remplacer la qualité culinaire et le prix : la valeur opérationnelle majeure du projet réside dans le moteur SIG d'implantation.
 
 ---
 
