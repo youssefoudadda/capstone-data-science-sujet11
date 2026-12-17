@@ -82,7 +82,7 @@ Quatre familles de modèles en **perte L1 / robuste** (adaptée à l'asymétrie 
 
 ## 6. Moteur SIG et Application Web Déployée (Phase 6 CRISP-DM)
 
-L'application multipage **RestauMap Maroc** (`app/streamlit_app.py`, Streamlit + PyDeck + Apache ECharts) intègre 5 vues :
+L'application multipage **RestauMap Maroc** (`app/streamlit_app.py`, Streamlit + PyDeck + Apache ECharts) — accessible en ligne sur [Streamlit Community Cloud](https://youssefoudadda-capstone-data-science-su-appstreamlit-app-jexcrt.streamlit.app/) — intègre 5 vues :
 1. **Vue d'ensemble** : KPIs vérifiés et graphique comparatif par ville (sans additionner Glovo et OSM).
 2. **Carte de l'offre · SIG** : superposition interactive des 9 107 établissements OSM, des 249 fiches Glovo localisées (colorées selon `note_pct`) et des 4 285 POI.
 3. **Recommandation d'implantation (`src/analyse/recommandation_sig.py`)** : évaluation multicritères sur une grille régulière de 500 m restreinte au tissu urbain actif, pondération ajustable (concurrence directe, proximité pôles, proximité universités, vitalité urbaine modérée) avec renormalisation automatique si une ville n'a pas de POI universitaire, et affichage PyDeck des **zones de chalandise (polygones de 500 m)** du Top 5 face aux concurrents directs.

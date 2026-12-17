@@ -2,7 +2,8 @@
 
 **École Hassania des Travaux Publics (EHTP) · 2ème Année GIS · Module Data Science**  
 **Binôme :** Youssef Oudadda & Hiba Farchi · **Encadrant :** Pr. Abdelhamid FADIL  
-**Dépôt :** https://github.com/youssefoudadda/capstone-data-science-sujet11.git
+**Dépôt :** https://github.com/youssefoudadda/capstone-data-science-sujet11.git  
+**Application en ligne (Streamlit) :** https://youssefoudadda-capstone-data-science-su-appstreamlit-app-jexcrt.streamlit.app/
 
 ---
 
@@ -81,7 +82,7 @@ py -m venv venv
 ```
 
 ### Déploiement en ligne (Streamlit Community Cloud)
-- **URL de l’application déployée :** *(à compléter après déploiement sur [share.streamlit.io](https://share.streamlit.io/))*
+- **URL de l’application déployée :** [RestauMap Maroc — Streamlit Community Cloud](https://youssefoudadda-capstone-data-science-su-appstreamlit-app-jexcrt.streamlit.app/)
 - **Fichier principal (Main file path) :** `app/streamlit_app.py` (dépôt `youssefoudadda/capstone-data-science-sujet11`, branche `main`).
 
 ---
