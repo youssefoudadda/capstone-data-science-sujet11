@@ -63,8 +63,8 @@ couches = [
 
 if len(mod_v):
     mod_v["nom_aff"] = mod_v["nom"]
-    mod_v["label_couche"] = "Glovo apparié (" + mod_v["note_pct"].astype(int).astype(str) + " %)"
-    mod_v["detail"] = "Concurrents 500 m : " + mod_v["densite_concurrents_500m"].astype(str)
+    mod_v["label_couche"] = "Glovo (" + mod_v["source_position"].fillna("localisé").astype(str) + " · " + mod_v["note_pct"].astype(int).astype(str) + " %)"
+    mod_v["detail"] = "Concurrents 500 m : " + mod_v["densite_concurrents_500m"].astype(str) + " | Pop. 500 m : " + mod_v["population_500m"].fillna(0).astype(int).astype(str)
     # Dégradé rouge -> vert selon note_pct
     norm = ((mod_v["note_pct"] - 70.0) / 30.0).clip(0.0, 1.0)
     mod_v["r"] = (220 * (1.0 - norm) + 15 * norm).astype(int)

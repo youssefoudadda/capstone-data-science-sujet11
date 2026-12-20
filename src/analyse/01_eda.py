@@ -154,7 +154,7 @@ def figure_04_variables_spatiales(modele: pd.DataFrame) -> dict:
         ("densite_concurrents_500m", "Densité de concurrents OSM (500 m)"),
         ("distance_centre_km", "Distance au centre de la ville (km)"),
         ("distance_universite_km", "Distance à l'université la plus proche (km)"),
-        ("distance_pole_activite_km", "Distance au pôle d'activité le plus proche (km)"),
+        ("population_500m", "Population WorldPop 2025 (500 m)") if "population_500m" in modele.columns else ("distance_pole_activite_km", "Distance au pôle d'activité le plus proche (km)"),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
     correlations = {}
@@ -194,6 +194,8 @@ def figure_05_matrice_correlation(modele: pd.DataFrame) -> None:
         "distance_universite_km",
         "distance_pole_activite_km",
     ]
+    if "population_500m" in df.columns:
+        cols.append("population_500m")
     corr = df[cols].corr(method="spearman")
     mask = np.triu(np.ones_like(corr, dtype=bool))
 

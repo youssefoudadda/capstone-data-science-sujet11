@@ -1,6 +1,6 @@
 {
-  "n_observations": 249,
-  "n_villes": 24,
+  "n_observations": 700,
+  "n_villes": 30,
   "features_num": [
     "densite_concurrents_500m",
     "densite_meme_categorie_osm_500m",
@@ -9,91 +9,94 @@
     "distance_centre_km",
     "ratio_meme_categorie_500m",
     "log_densite_concurrents",
-    "proximite_centre_inv"
+    "proximite_centre_inv",
+    "population_500m",
+    "log_population_500m",
+    "concurrents_par_1000hab"
   ],
   "features_cat": [
     "categorie_osm_match",
     "ville",
     "cuisine_principale"
   ],
-  "colonnes_transformees": 32,
-  "meilleur_modele": "Random Forest (L1)",
-  "modele_shap": "Random Forest (L1)",
-  "mae_naif_mediane_cv5": 4.365,
-  "mae_meilleur_cv5": 4.341,
-  "gain_relatif_vs_mediane_pct": 0.55,
+  "colonnes_transformees": 56,
+  "meilleur_modele": "Huber (L1/L2)",
+  "modele_shap": "XGBoost (L1)",
+  "mae_naif_mediane_cv5": 4.583,
+  "mae_meilleur_cv5": 4.483,
+  "gain_relatif_vs_mediane_pct": 2.18,
   "top_10_shap": {
-    "Ratio même catégorie (500 m)": 1.0955,
-    "Proximité centre (1 / (1 + d))": 0.427,
-    "Distance centre-ville (km)": 0.3631,
-    "Distance université (km)": 0.1973,
-    "Densité même catégorie OSM (500 m)": 0.1537,
-    "Distance pôle d'activité (km)": 0.1367,
-    "Ville : Casablanca": 0.1001,
-    "OSM : restaurant": 0.077,
-    "Cuisine : Pizza": 0.0638,
-    "Ville : Kenitra": 0.061
+    "Population WorldPop (500 m)": 0.3678,
+    "Ratio même catégorie (500 m)": 0.2255,
+    "Concurrents / 1 000 hab. (500 m)": 0.1644,
+    "Proximité centre (1 / (1 + d))": 0.1479,
+    "Distance pôle d'activité (km)": 0.1472,
+    "Distance université (km)": 0.1469,
+    "Cuisine : Non renseignée": 0.1441,
+    "Densité concurrents OSM (500 m)": 0.1372,
+    "log(1 + population 500 m)": 0.1301,
+    "Distance centre-ville (km)": 0.1151
   },
   "comparaison": [
     {
       "Modele": "Huber (L1/L2)",
-      "MAE_CV5": 4.328,
-      "MAE_CV5_std": 0.841,
-      "RMSE_CV5": 7.655,
-      "R2_CV5": -0.044,
-      "MAE_GroupKFold": 4.468,
-      "RMSE_GroupKFold": 7.766,
-      "R2_GroupKFold": -0.0744
-    },
-    {
-      "Modele": "Random Forest (L1)",
-      "MAE_CV5": 4.341,
-      "MAE_CV5_std": 0.85,
-      "RMSE_CV5": 7.354,
-      "R2_CV5": 0.0364,
-      "MAE_GroupKFold": 4.353,
-      "RMSE_GroupKFold": 7.476,
-      "R2_GroupKFold": 0.0044
+      "MAE_CV5": 4.483,
+      "MAE_CV5_std": 0.475,
+      "RMSE_CV5": 7.35,
+      "R2_CV5": -0.0517,
+      "MAE_GroupKFold": 4.591,
+      "RMSE_GroupKFold": 7.331,
+      "R2_GroupKFold": -0.0462
     },
     {
       "Modele": "XGBoost (L1)",
-      "MAE_CV5": 4.345,
-      "MAE_CV5_std": 0.901,
-      "RMSE_CV5": 7.465,
-      "R2_CV5": 0.0073,
-      "MAE_GroupKFold": 4.404,
-      "RMSE_GroupKFold": 7.561,
-      "R2_GroupKFold": -0.0185
+      "MAE_CV5": 4.53,
+      "MAE_CV5_std": 0.508,
+      "RMSE_CV5": 7.264,
+      "R2_CV5": -0.0273,
+      "MAE_GroupKFold": 4.603,
+      "RMSE_GroupKFold": 7.262,
+      "R2_GroupKFold": -0.0266
     },
     {
       "Modele": "LightGBM (L1)",
-      "MAE_CV5": 4.349,
-      "MAE_CV5_std": 0.876,
-      "RMSE_CV5": 7.528,
-      "R2_CV5": -0.0097,
-      "MAE_GroupKFold": 4.433,
-      "RMSE_GroupKFold": 7.607,
-      "R2_GroupKFold": -0.031
+      "MAE_CV5": 4.533,
+      "MAE_CV5_std": 0.535,
+      "RMSE_CV5": 7.355,
+      "R2_CV5": -0.0531,
+      "MAE_GroupKFold": 4.566,
+      "RMSE_GroupKFold": 7.314,
+      "R2_GroupKFold": -0.0413
+    },
+    {
+      "Modele": "Random Forest (L1)",
+      "MAE_CV5": 4.533,
+      "MAE_CV5_std": 0.482,
+      "RMSE_CV5": 7.285,
+      "R2_CV5": -0.0332,
+      "MAE_GroupKFold": 4.633,
+      "RMSE_GroupKFold": 7.236,
+      "R2_GroupKFold": -0.0194
     },
     {
       "Modele": "Naïf (Médiane)",
-      "MAE_CV5": 4.365,
-      "MAE_CV5_std": 0.797,
-      "RMSE_CV5": 7.71,
-      "R2_CV5": -0.059,
-      "MAE_GroupKFold": 4.438,
-      "RMSE_GroupKFold": 7.794,
-      "R2_GroupKFold": -0.0822
+      "MAE_CV5": 4.583,
+      "MAE_CV5_std": 0.498,
+      "RMSE_CV5": 7.313,
+      "R2_CV5": -0.041,
+      "MAE_GroupKFold": 4.631,
+      "RMSE_GroupKFold": 7.379,
+      "R2_GroupKFold": -0.0599
     },
     {
       "Modele": "Naïf (Moyenne)",
-      "MAE_CV5": 4.626,
-      "MAE_CV5_std": 0.656,
-      "RMSE_CV5": 7.53,
-      "R2_CV5": -0.01,
-      "MAE_GroupKFold": 4.731,
-      "RMSE_GroupKFold": 7.609,
-      "R2_GroupKFold": -0.0313
+      "MAE_CV5": 4.824,
+      "MAE_CV5_std": 0.474,
+      "RMSE_CV5": 7.176,
+      "R2_CV5": -0.0025,
+      "MAE_GroupKFold": 4.86,
+      "RMSE_GroupKFold": 7.201,
+      "R2_GroupKFold": -0.0095
     }
   ]
 }

@@ -6,6 +6,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
+from scipy.spatial import cKDTree
 
 RACINE = Path(__file__).resolve().parents[2]
 COLLECTE_DIR = RACINE / "src" / "collecte"
@@ -16,11 +17,36 @@ import config  # noqa: E402
 import logique  # noqa: E402
 
 POIDS_DEFAUT = {
-    "concurrence_directe": 0.35,
-    "poles_activite": 0.25,
-    "universites": 0.20,
-    "vitalite_urbaine": 0.20,
+    "concurrence_directe": 0.30,
+    "demande_population": 0.20,
+    "poles_activite": 0.20,
+    "universites": 0.15,
+    "vitalite_urbaine": 0.15,
 }
+
+
+def _score_min_max(serie: pd.Series) -> pd.Series:
+    """Normalise une série en [0, 1] où les grandes valeurs donnent 1."""
+    s = serie.astype(float)
+    valide = s.dropna()
+    if valide.empty or valide.max() == valide.min():
+        return pd.Series(0.5, index=s.index) if not valide.empty else pd.Series(np.nan, index=s.index)
+    return (s - valide.min()) / (valide.max() - valide.min())
+
+
+def _estimer_population_500m(cibles_xy: np.ndarray, o_xy: np.ndarray, pop_osm: np.ndarray) -> np.ndarray:
+    """Interpolation inverse-distance (k=3) de population_500m depuis les établissements OSM."""
+    valides = np.isfinite(pop_osm)
+    if not valides.any() or len(cibles_xy) == 0:
+        return np.full(len(cibles_xy), np.nan)
+    xy_v = o_xy[valides]
+    p_v = pop_osm[valides]
+    k = min(3, len(xy_v))
+    dists, idxs = cKDTree(xy_v).query(cibles_xy, k=k)
+    if k == 1:
+        return p_v[idxs].astype(float)
+    poids = 1.0 / np.maximum(dists, 25.0)
+    return (poids * p_v[idxs]).sum(axis=1) / poids.sum(axis=1)
 
 
 def generer_polygone_chalandise(lat: float, lon: float, rayon_m: float = 500.0,
@@ -109,6 +135,10 @@ def calculer_grille_opportunite(
     dist_univ = logique.distance_min_km(cand_xy, u_xy)
     dist_pole = logique.distance_min_km(cand_xy, a_xy)
     dist_centre = logique.haversine_km(cand_lat, cand_lon, lat0, lon0)
+    if "population_500m" in o.columns and o["population_500m"].notna().any():
+        pop_500 = _estimer_population_500m(cand_xy, o_xy, pd.to_numeric(o["population_500m"], errors="coerce").values)
+    else:
+        pop_500 = np.full(len(cand_xy), np.nan)
 
     grille = pd.DataFrame({
         "ville": ville,
@@ -116,6 +146,7 @@ def calculer_grille_opportunite(
         "longitude": np.round(cand_lon, 6),
         "densite_totale_500m": dens_tot,
         "densite_directe_500m": dens_dir,
+        "population_500m": np.round(pop_500, 0),
         "distance_universite_km": np.round(dist_univ, 3),
         "distance_pole_activite_km": np.round(dist_pole, 3),
         "distance_centre_km": np.round(dist_centre, 3),
@@ -124,6 +155,7 @@ def calculer_grille_opportunite(
     # Scores unitaires (0..1) ; si un critère est entièrement NaN dans la ville, on renormalise les poids
     composantes = {
         "concurrence_directe": _score_min_max_inverse(grille["densite_directe_500m"]),
+        "demande_population": _score_min_max(grille["population_500m"]),
         "poles_activite": _score_min_max_inverse(grille["distance_pole_activite_km"]),
         "universites": _score_min_max_inverse(grille["distance_universite_km"]),
         "vitalite_urbaine": _score_vitalite(grille["densite_totale_500m"]),
@@ -165,8 +197,14 @@ def calculer_features_point(
         dens_tot = int(logique.compter_voisins(cible_xy, o_xy, config.RAYON_CONCURRENCE_M)[0])
         o_cat = (o["categorie_osm"].astype(str) == categorie_osm).values
         dens_cat = int(logique.compter_voisins(cible_xy, o_xy[o_cat], config.RAYON_CONCURRENCE_M)[0]) if o_cat.any() else 0
+        if "population_500m" in o.columns and o["population_500m"].notna().any():
+            pop_500 = float(_estimer_population_500m(
+                cible_xy, o_xy, pd.to_numeric(o["population_500m"], errors="coerce").values
+            )[0])
+        else:
+            pop_500 = float("nan")
     else:
-        dens_tot, dens_cat = 0, 0
+        dens_tot, dens_cat, pop_500 = 0, 0, float("nan")
 
     p_ville = pois_df[pois_df["ville"] == ville]
     p_univ = p_ville[p_ville["type_poi"] == "universite"]
@@ -178,6 +216,8 @@ def calculer_features_point(
     dist_univ = float(logique.distance_min_km(cible_xy, u_xy)[0])
     dist_pole = float(logique.distance_min_km(cible_xy, a_xy)[0])
     dist_centre = float(logique.haversine_km([lat], [lon], lat0, lon0)[0])
+    log_pop = float(np.log1p(max(pop_500, 0.0))) if np.isfinite(pop_500) else float("nan")
+    conc_1k = float(1000.0 * dens_tot / (max(pop_500, 0.0) + 100.0)) if np.isfinite(pop_500) else float("nan")
 
     return pd.DataFrame([{
         "densite_concurrents_500m": dens_tot,
@@ -188,6 +228,9 @@ def calculer_features_point(
         "ratio_meme_categorie_500m": dens_cat / (dens_tot + 1.0),
         "log_densite_concurrents": float(np.log1p(dens_tot)),
         "proximite_centre_inv": 1.0 / (1.0 + max(dist_centre, 0.0)),
+        "population_500m": round(pop_500, 1) if np.isfinite(pop_500) else np.nan,
+        "log_population_500m": log_pop,
+        "concurrents_par_1000hab": conc_1k,
         "categorie_osm_match": categorie_osm,
         "ville": ville,
         "cuisine_principale": cuisine_principale if cuisine_principale else np.nan,

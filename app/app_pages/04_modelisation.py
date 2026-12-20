@@ -3,9 +3,9 @@ import streamlit as st
 
 import utils
 
-st.caption("Évaluation stricte sur variables pré-ouverture uniquement (n = 249 restaurants, 24 villes).")
-
 _, _, mod, comp = utils.charger_resumes_json()
+
+st.caption(f"Évaluation stricte sur variables pré-ouverture uniquement (n = {mod['n_observations']} restaurants, {mod['n_villes']} villes).")
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Meilleur modèle ML", mod["meilleur_modele"], border=True, height="stretch")

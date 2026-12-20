@@ -36,7 +36,7 @@ c4.metric(
     f"{rapport['jeu_modelisation']}",
     border=True,
     height="stretch",
-    help=f"Correspondances OSM retenues sur {eda['effectifs']['villes_modelisation']} villes ({rapport['taux_localisation_des_notes_pct']} % des notes).",
+    help=f"Correspondances OSM et Overture Maps retenues sur {eda['effectifs']['villes_modelisation']} villes ({rapport['taux_localisation_des_notes_pct']} % des notes).",
 )
 
 st.space("small")
@@ -65,23 +65,26 @@ col_g, col_d = st.columns(2)
 with col_g:
     with st.container(border=True, height="stretch"):
         st.subheader("Démarche CRISP-DM réalisée")
+        n_glovo = f"{rapport['glovo_restaurants']:,}".replace(",", " ")
+        n_osm = f"{rapport['osm_univers']:,}".replace(",", " ")
+        n_ov = f"{rapport.get('overture_univers', 0):,}".replace(",", " ")
         st.markdown(
-            "- **1. Compréhension métier** : note de cadrage, double objectif (prédiction `note_pct` et recommandation SIG).\n"
-            "- **2. Collecte** : Glovo (3 491 URL), OpenStreetMap Geofabrik (9 107 objets + 4 285 POI), TripAdvisor bloqué en HTTP 403 (6 repères publics conservés).\n"
-            "- **3. Exploration (EDA)** : médiane `note_pct` à 93 %, biais de sélection et corrélations spatiales modérées.\n"
-            "- **4. Préparation** : variables strictement pré-ouverture dans un `Pipeline` scikit-learn sans fuite.\n"
-            "- **5. Modélisation & SHAP** : 4 modèles ML + 2 baselines naïves évalués en CV 5-fold et `GroupKFold` par ville.\n"
-            "- **6. Déploiement** : cette application multipage Streamlit."
+            f"- **1. Compréhension métier** : note de cadrage, double objectif (prédiction `note_pct` et recommandation SIG).\n"
+            f"- **2. Collecte** : Glovo ({n_glovo} URL), OSM Geofabrik ({n_osm} objets + 4 285 POI), Overture Maps ({n_ov} lieux), WorldPop 100 m 2025 ; TripAdvisor bloqué HTTP 403.\n"
+            f"- **3. Exploration (EDA)** : médiane `note_pct` à 93 %, effet plafond, population WorldPop 2025 et corrélations spatiales.\n"
+            f"- **4. Préparation** : {rapport['jeu_modelisation']} fiches localisées certifiées (OSM + Overture) dans un `Pipeline` scikit-learn sans fuite.\n"
+            f"- **5. Modélisation & SHAP** : 4 modèles ML en perte L1/robuste + 2 baselines naïves en CV 5-fold et `GroupKFold` par ville.\n"
+            f"- **6. Déploiement** : cette application multipage Streamlit."
         )
 
 with col_d:
     with st.container(border=True, height="stretch"):
         st.subheader("Limites documentées à retenir")
         st.info(
-            "Les 5 826 observations Glovo et les 9 107 objets OSM décrivent deux univers distincts. "
-            "L'absence d'avis individuels (TripAdvisor HTTP 403), l'absence de raster WorldPop, "
-            "la dépendance à l'adresse de livraison et le taux de localisation de 9,1 % limitent "
-            "la portée prédictive avant ouverture.",
+            f"Les données Glovo, OSM (ODbL 1.0) et Overture Maps décrivent des référentiels distincts (jamais additionnés). "
+            f"WorldPop 100 m Maroc 2025 (CC BY 4.0) fournit la population résidentielle (0 NaN). "
+            f"L'absence d'avis individuels et de prix (TripAdvisor HTTP 403) ainsi que le taux de localisation de "
+            f"{rapport['taux_localisation_des_notes_pct']} % restent les principales limites avant ouverture.",
             title="Transparence méthodologique",
             icon=":material/info:",
         )

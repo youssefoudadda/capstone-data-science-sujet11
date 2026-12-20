@@ -20,7 +20,13 @@ OSM_POIS = DATA_RAW / "pois_osm.csv"
 OSM_FCLASS_COUNTS = DATA_RAW / "osm_fclass_counts.csv"
 OSM_METADATA = DATA_RAW / "osm_metadata.json"
 
+OVERTURE_RELEASE = "2026-12-16.0"
+OVERTURE_RESTAURANTS = DATA_RAW / "overture_restaurants.csv"
+OVERTURE_METADATA = DATA_RAW / "overture_metadata.json"
+
 WORLDPOP_DIR = DATA_RAW / "worldpop"                # dossier raster GeoTIFF WorldPop
+WORLDPOP_URL = "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/MAR/v1/100m/constrained/mar_pop_2025_CN_100m_R2025A_v1.tif"
+WORLDPOP_METADATA = DATA_RAW / "worldpop_metadata.json"
 
 # Paramètres HTTP
 CONTACT = "oudadda.youssef.eleve@ehtp.ac.ma"

@@ -35,6 +35,9 @@ FEATURES_NUM = [
     "ratio_meme_categorie_500m",
     "log_densite_concurrents",
     "proximite_centre_inv",
+    "population_500m",
+    "log_population_500m",
+    "concurrents_par_1000hab",
 ]
 FEATURES_CAT = ["categorie_osm_match", "ville", "cuisine_principale"]
 
@@ -44,7 +47,9 @@ COLONNES_EXCLUES = {
     "avis_approx", "source", "date_collecte", "id_glovo", "id_point", "statut_affiche",
     "secteurs_observes", "nb_secteurs", "conflit_fiche", "categories_glovo",
     "osm_id_match", "nom_osm_match", "score_match", "statut_match", "lat_osm", "lon_osm",
+    "overture_id_match", "nom_overture_match", "overture_taxonomy", "score_match_overture",
     "latitude", "longitude", "source_position", "osm_id_self", "densite_meme_cuisine_glovo_500m",
+    "population_1000m",
 }
 
 NOMS_LISIBLES = {
@@ -56,20 +61,31 @@ NOMS_LISIBLES = {
     "ratio_meme_categorie_500m": "Ratio même catégorie (500 m)",
     "log_densite_concurrents": "log(1 + densité concurrents)",
     "proximite_centre_inv": "Proximité centre (1 / (1 + d))",
+    "population_500m": "Population WorldPop (500 m)",
+    "log_population_500m": "log(1 + population 500 m)",
+    "concurrents_par_1000hab": "Concurrents / 1 000 hab. (500 m)",
     "missingindicator_distance_universite_km": "Absence d'université OSM dans la ville",
+    "missingindicator_population_500m": "Population WorldPop manquante",
 }
 
 
 def construire_features_pre_ouverture(df: pd.DataFrame) -> pd.DataFrame:
-    """Construit les variables pré-ouverture à partir des indicateurs spatiaux."""
+    """Construit les variables pré-ouverture à partir des indicateurs spatiaux et WorldPop."""
     out = df.copy()
     dens_tot = pd.to_numeric(out["densite_concurrents_500m"], errors="coerce").fillna(0.0)
     dens_cat = pd.to_numeric(out["densite_meme_categorie_osm_500m"], errors="coerce").fillna(0.0)
     dist_c = pd.to_numeric(out["distance_centre_km"], errors="coerce")
+    if "population_500m" in out.columns:
+        pop_500 = pd.to_numeric(out["population_500m"], errors="coerce")
+    else:
+        pop_500 = pd.Series(np.nan, index=out.index)
 
     out["ratio_meme_categorie_500m"] = dens_cat / (dens_tot + 1.0)
     out["log_densite_concurrents"] = np.log1p(dens_tot)
     out["proximite_centre_inv"] = 1.0 / (1.0 + dist_c.clip(lower=0.0))
+    out["population_500m"] = pop_500
+    out["log_population_500m"] = np.log1p(pop_500.clip(lower=0.0))
+    out["concurrents_par_1000hab"] = 1000.0 * dens_tot / (pop_500.clip(lower=0.0) + 100.0)
 
     colonnes_x = FEATURES_NUM + FEATURES_CAT
     assert not (set(colonnes_x) & COLONNES_EXCLUES), "Fuite détectée dans les features !"
@@ -111,7 +127,7 @@ def definir_modeles() -> dict:
             ("prep", creer_preprocesseur(standardiser=False)),
             ("model", RandomForestRegressor(
                 criterion="absolute_error", n_estimators=200, max_depth=5,
-                min_samples_leaf=5, random_state=42, n_jobs=1,
+                min_samples_leaf=5, random_state=42, n_jobs=-1,
             )),
         ]),
         "XGBoost (L1)": Pipeline([

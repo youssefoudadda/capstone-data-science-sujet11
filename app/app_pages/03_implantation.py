@@ -19,13 +19,14 @@ with st.container(border=True):
     cat_sel = c2.selectbox("Catégorie de concurrence directe OSM", cats_cibles, index=0, key="imp_cat")
 
     st.markdown("**Pondération des critères d'opportunité**")
-    w1, w2, w3, w4 = st.columns(4)
-    w_conc = w1.slider("Faible concurrence directe", 0.0, 1.0, 0.35, 0.05, key="w_conc")
-    w_pole = w2.slider("Proximité pôles d'activité", 0.0, 1.0, 0.25, 0.05, key="w_pole")
-    w_univ = w3.slider("Proximité universités", 0.0, 1.0, 0.20, 0.05, key="w_univ")
-    w_vit = w4.slider("Vitalité urbaine modérée", 0.0, 1.0, 0.20, 0.05, key="w_vit")
+    w1, w2, w3, w4, w5 = st.columns(5)
+    w_conc = w1.slider("Faible concurrence", 0.0, 1.0, 0.30, 0.05, key="w_conc")
+    w_pop = w2.slider("Population (WorldPop)", 0.0, 1.0, 0.20, 0.05, key="w_pop")
+    w_pole = w3.slider("Pôles d'activité", 0.0, 1.0, 0.20, 0.05, key="w_pole")
+    w_univ = w4.slider("Universités", 0.0, 1.0, 0.15, 0.05, key="w_univ")
+    w_vit = w5.slider("Vitalité modérée", 0.0, 1.0, 0.15, 0.05, key="w_vit")
 
-grille = utils.calculer_grille_cachee(ville_sel, cat_sel, w_conc, w_pole, w_univ, w_vit)
+grille = utils.calculer_grille_cachee(ville_sel, cat_sel, w_conc, w_pop, w_pole, w_univ, w_vit)
 
 if grille.empty:
     st.warning("Aucun établissement OSM disponible pour construire la grille de cette ville.", title="Grille vide")
@@ -120,6 +121,7 @@ else:
                 "score_opportunite": st.column_config.ProgressColumn("Score (/100)", min_value=0, max_value=100),
                 "densite_directe_500m": st.column_config.NumberColumn("Concurrence directe (500 m)", format="%d"),
                 "densite_totale_500m": st.column_config.NumberColumn("Établissements OSM (500 m)", format="%d"),
+                "population_500m": st.column_config.NumberColumn("Pop. WorldPop (500 m)", format="%.0f"),
                 "distance_universite_km": st.column_config.NumberColumn("Dist. université (km)", format="%.2f"),
                 "distance_pole_activite_km": st.column_config.NumberColumn("Dist. pôle (km)", format="%.2f"),
                 "distance_centre_km": st.column_config.NumberColumn("Dist. centre (km)", format="%.2f"),
@@ -128,9 +130,10 @@ else:
         )
 
     st.info(
-        "Cet indice repose uniquement sur les données réelles OpenStreetMap disponibles : il n'intègre pas encore "
-        "la densité de population (raster WorldPop non téléchargé), le coût du loyer ni la qualité culinaire. "
-        "Les « pôles d'activité » (banques, centres commerciaux, administrations) servent d'approximation aux zones de bureaux.",
+        "Cet indice croise les établissements OpenStreetMap (ODbL 1.0) et la population résidentielle "
+        "WorldPop 100 m Maroc 2025 (CC BY 4.0, interpolée sur la grille). Il n'intègre pas encore "
+        "le coût du loyer ni la qualité culinaire. Les « pôles d'activité » (banques, centres commerciaux, "
+        "administrations) servent d'approximation aux zones de bureaux.",
         title="Limites de la recommandation d'implantation",
         icon=":material/info:",
     )

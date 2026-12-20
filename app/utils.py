@@ -67,11 +67,12 @@ def charger_modele():
 
 @st.cache_data(ttl="30m")
 def calculer_grille_cachee(ville: str, categorie_cible: str, w_conc: float,
-                           w_pole: float, w_univ: float, w_vit: float) -> pd.DataFrame:
+                           w_pop: float, w_pole: float, w_univ: float, w_vit: float) -> pd.DataFrame:
     """Calcule et met en cache la grille d'opportunité SIG pour une ville."""
     _, osm, pois, _, _ = charger_donnees_collecte()
     poids = {
         "concurrence_directe": w_conc,
+        "demande_population": w_pop,
         "poles_activite": w_pole,
         "universites": w_univ,
         "vitalite_urbaine": w_vit,

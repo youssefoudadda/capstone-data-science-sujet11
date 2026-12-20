@@ -27,7 +27,7 @@ pages = [
         "app_pages/02_carte_offre.py",
         title="Carte de l'offre · SIG",
         icon=":material/map:",
-        help="Exploration cartographique de l'univers OSM (9 107 objets), des fiches Glovo appariées (249) et des POI.",
+        help="Exploration cartographique de l'univers OSM (9 107 objets), des fiches Glovo localisées (OSM + Overture Maps) et des POI.",
     ),
     st.Page(
         "app_pages/03_implantation.py",

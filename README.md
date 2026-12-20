@@ -13,15 +13,17 @@
 2. **Collecte des données (`src/collecte/`)** :
    - **Glovo Maroc** : 5 826 observations brutes consolidées en **3 491 URL distinctes**, dont **2 727 notes `note_pct` cohérentes** (aucun avis individuel exposé).
    - **OpenStreetMap (Geofabrik)** : **9 107 établissements** (points + polygones, 81 doublons retirés) et **4 285 POI** (universités/collèges et pôles d’activité), sous licence **ODbL 1.0**.
+   - **Overture Maps Places (`2026-12-16.0`)** : **11 167 établissements** de restauration au Maroc (`CDLA-Permissive-2.0`), utilisés en appariement secondaire strict (`≥ 95/100`, marge `≥ 5`).
+   - **WorldPop 100 m Maroc 2025 (`R2025A`, CC BY 4.0)** : population résidentielle réelle dans 500 m et 1 000 m (**0 NaN**).
    - **TripAdvisor** : bloqué en HTTP 403 (protection anti-bot, aucun contournement effectué).
-   - **Jeu géolocalisé noté (`restaurants_modelisation.csv`)** : **249 établissements** appariés sur **24 villes** (seuil ≥ 95/100, marge ≥ 5), zéro donnée inventée.
-3. **Exploration (`src/analyse/01_eda.py`)** : analyse exploratoire complète (`models/eda_summary.json`, médiane `note_pct` = 93 %, effet plafond, corrélations de Spearman spatiales modestes) et notebook [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
+   - **Jeu géolocalisé noté (`restaurants_modelisation.csv`)** : **700 établissements** appariés sur **30 villes** (**249** OSM + **451** Overture Maps, soit **25,7 %** des notes Glovo ; `cuisine_principale` renseignée à **54,0 %**), zéro donnée inventée.
+3. **Exploration (`src/analyse/01_eda.py`)** : analyse exploratoire complète (`models/eda_summary.json`, médiane `note_pct` = 93 %, effet plafond ; `population_500m` est la variable la plus corrélée : Spearman ρ = `+0,1674`, p < 0,0001) et notebook [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
 4. **Préparation & Modélisation (`src/analyse/02_modelisation.py`)** :
-   - Variables strictement pré-ouverture encapsulées dans un `Pipeline` `scikit-learn` sans fuite de données (`32` colonnes après encodage).
+   - 14 variables strictement pré-ouverture (dont `population_500m`, `log_population_500m`, `concurrents_par_1000hab`) encapsulées dans un `Pipeline` `scikit-learn` sans fuite de données (`56` colonnes après encodage).
    - 4 modèles ML en perte L1/robuste (`Huber (L1/L2)`, `Random Forest (L1)`, `XGBoost (L1)`, `LightGBM (L1)`) comparés à 2 baselines naïves (`DummyRegressor` Médiane et Moyenne) en `KFold(5)` et `GroupKFold(ville)`.
-   - Meilleur modèle ML généralisable (`R² > 0`) : **Random Forest (L1)** (`MAE CV5 = 4,341` pts, `RMSE = 7,354`, `R² = +0,0364`, `GroupKFold MAE = 4,353`), surpassant le **Naïf Médiane** (`MAE CV5 = 4,365` pts, `GroupKFold = 4,438`, soit `+0,55 %` en CV5 et `+1,92 %` en spatial). Interprétation **SHAP** (`09_shap_importance.png`, `10_shap_beeswarm.png`).
+   - Meilleur modèle ML (`MAE CV5`) : **Huber (L1/L2)** (`MAE CV5 = 4,483` pts, `GroupKFold = 4,591`), surpassant le **Naïf Médiane** (`MAE CV5 = 4,583` pts, `GroupKFold = 4,631`, soit **`+2,18 %`** en CV5). Les 4 modèles battent la médiane en CV5 (`XGBoost (L1)` : `4,530`, `RMSE = 7,264`). Interprétation **SHAP** sur `XGBoost (L1)` (`09_shap_importance.png`, `10_shap_beeswarm.png`) : `Population WorldPop (500 m)` n° 1 (`0,3678`).
 5. **Moteur SIG & Application Web (`src/analyse/recommandation_sig.py`, `app/streamlit_app.py`)** :
-   - Application multipage **RestauMap Maroc** (Streamlit + PyDeck + Apache ECharts) en 5 pages : Vue d’ensemble, Carte de l’offre SIG, Recommandation d’implantation (grille 500 m + zones de chalandise), Modélisation & SHAP, Simulateur pré-ouverture.
+   - Application multipage **RestauMap Maroc** (Streamlit + PyDeck + Apache ECharts) en 5 pages : Vue d’ensemble, Carte de l’offre SIG, Recommandation d’implantation (grille 500 m + **population WorldPop** + zones de chalandise), Modélisation & SHAP, Simulateur pré-ouverture.
 6. **Livrables finaux** : [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
 
 ---
@@ -36,8 +38,8 @@ Mon_projet/
 │   ├── utils.py                      # Chargement mis en cache (@st.cache_data / resource)
 │   └── app_pages/                    # 01_vue_ensemble .. 05_simulateur
 ├── data/
-│   ├── raw/                          # Données brutes consolidées (osm_maroc/ ignoré par Git)
-│   └── processed/                    # Jeu modélisation (249), univers OSM (9 107), bilans
+│   ├── raw/                          # Données brutes consolidées (osm_maroc/ et worldpop/ ignorés par Git)
+│   └── processed/                    # Jeu modélisation (700), univers OSM (9 107 + pop.), bilans
 ├── models/                           # best_pipeline.joblib, model_comparison.csv, résumés JSON
 ├── notebooks/01_EDA_Modelisation.ipynb
 ├── rapport/
@@ -60,10 +62,12 @@ Mon_projet/
 py -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 2. (Optionnel) Reproduire la préparation SIG et l'extraction OSM
-#    Prérequis : shapefiles Geofabrik dans data/raw/osm_maroc/
+# 2. (Optionnel) Reproduire l'extraction Overture/OSM, l'appariement et la population WorldPop
+#    Prérequis : shapefiles Geofabrik dans data/raw/osm_maroc/ et raster WorldPop dans data/raw/worldpop/
 .\venv\Scripts\python.exe src/collecte/03_extract_osm.py
+.\venv\Scripts\python.exe src/collecte/03b_extract_overture.py
 .\venv\Scripts\python.exe src/collecte/04_match_and_features.py
+.\venv\Scripts\python.exe src/collecte/05_add_population.py
 
 # 3. Reproduire l'EDA, la modélisation ML et les figures SHAP
 .\venv\Scripts\python.exe src/analyse/01_eda.py
@@ -85,8 +89,9 @@ py -m venv venv
 ## Sources, licences et limites
 
 - **OpenStreetMap (Geofabrik Maroc)** : Données © les contributeurs d’OpenStreetMap, [licence ODbL 1.0](https://www.openstreetmap.org/copyright).
+- **Overture Maps Foundation (Places `2026-12-16.0`)** : [overturemaps.org](https://overturemaps.org/), Open Data (`CDLA-Permissive-2.0`).
+- **WorldPop 100 m Maroc 2025 (`R2025A`, constrained)** : [data.worldpop.org](https://data.worldpop.org/), licence **CC BY 4.0** (raster ignoré par Git, valeurs agrégées dans `data/processed/`).
 - **Glovo** : pages publiques consultées en mode invité sans donnée personnelle ([conditions](https://glovoapp.com/docs/fr/legal/terms/)).
-- **WorldPop** : raster 100 m Maroc non inclus (`05_add_population.py` prêt dès ajout du `.tif`).
 - **TripAdvisor** : bloqué en HTTP 403 ; aucun avis individuel collecté.
 
 Voir [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf) et la [présentation de soutenance](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx).

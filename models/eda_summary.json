@@ -3,9 +3,9 @@
     "glovo_urls": 3491,
     "glovo_avec_note": 2727,
     "osm_univers": 9107,
-    "jeu_modelisation": 249,
+    "jeu_modelisation": 700,
     "villes_glovo": 31,
-    "villes_modelisation": 24
+    "villes_modelisation": 30
   },
   "distribution_note_pct": {
     "glovo_notees": {
@@ -19,9 +19,9 @@
       "max": 100.0
     },
     "jeu_modelisation": {
-      "n": 249,
-      "moyenne": 91.71,
-      "ecart_type": 7.51,
+      "n": 700,
+      "moyenne": 91.55,
+      "ecart_type": 7.17,
       "mediane": 93.0,
       "q25": 90.0,
       "q75": 96.0,
@@ -44,36 +44,42 @@
   },
   "correlations_spearman": {
     "densite_concurrents_500m": {
-      "spearman_rho": 0.0375,
-      "p_value": 0.5558,
-      "n": 249
+      "spearman_rho": 0.0826,
+      "p_value": 0.0288,
+      "n": 700
     },
     "distance_centre_km": {
-      "spearman_rho": 0.1311,
-      "p_value": 0.0387,
-      "n": 249
+      "spearman_rho": 0.0422,
+      "p_value": 0.2646,
+      "n": 700
     },
     "distance_universite_km": {
-      "spearman_rho": -0.0786,
-      "p_value": 0.2242,
-      "n": 241
+      "spearman_rho": -0.0073,
+      "p_value": 0.8507,
+      "n": 668
     },
-    "distance_pole_activite_km": {
-      "spearman_rho": 0.0187,
-      "p_value": 0.7685,
-      "n": 249
+    "population_500m": {
+      "spearman_rho": 0.1674,
+      "p_value": 0.0,
+      "n": 700
     }
   },
   "valeurs_manquantes_modelisation": {
-    "id_glovo": 103,
-    "id_point": 103,
-    "statut_affiche": 249,
-    "secteurs_observes": 146,
-    "nb_secteurs": 146,
-    "categories_glovo": 103,
-    "cuisine_principale": 173,
-    "densite_meme_cuisine_glovo_500m": 173,
-    "distance_universite_km": 8
+    "id_glovo": 341,
+    "id_point": 341,
+    "statut_affiche": 700,
+    "secteurs_observes": 359,
+    "nb_secteurs": 359,
+    "categories_glovo": 341,
+    "cuisine_principale": 322,
+    "osm_id_match": 451,
+    "overture_id_match": 249,
+    "nom_overture_match": 249,
+    "overture_taxonomy": 249,
+    "score_match_overture": 249,
+    "osm_id_self": 451,
+    "densite_meme_cuisine_glovo_500m": 322,
+    "distance_universite_km": 32
   },
   "top_12_villes": [
     {
@@ -81,84 +87,84 @@
       "url_glovo": 78,
       "notes_glovo": 69,
       "osm_toutes_categories": 150,
-      "notes_avec_position_candidate": 13
+      "notes_avec_position_candidate": 27
     },
     {
       "ville": "Bouskoura",
       "url_glovo": 85,
       "notes_glovo": 78,
       "osm_toutes_categories": 9,
-      "notes_avec_position_candidate": 3
+      "notes_avec_position_candidate": 8
     },
     {
       "ville": "Tetouan",
       "url_glovo": 101,
       "notes_glovo": 79,
       "osm_toutes_categories": 252,
-      "notes_avec_position_candidate": 10
+      "notes_avec_position_candidate": 19
     },
     {
       "ville": "Mohammedia",
       "url_glovo": 129,
       "notes_glovo": 96,
       "osm_toutes_categories": 76,
-      "notes_avec_position_candidate": 8
+      "notes_avec_position_candidate": 26
     },
     {
       "ville": "Meknes",
       "url_glovo": 132,
       "notes_glovo": 102,
       "osm_toutes_categories": 298,
-      "notes_avec_position_candidate": 17
+      "notes_avec_position_candidate": 22
     },
     {
       "ville": "Kenitra",
       "url_glovo": 135,
       "notes_glovo": 112,
       "osm_toutes_categories": 154,
-      "notes_avec_position_candidate": 10
+      "notes_avec_position_candidate": 26
     },
     {
       "ville": "Fes",
       "url_glovo": 169,
       "notes_glovo": 130,
       "osm_toutes_categories": 2732,
-      "notes_avec_position_candidate": 30
+      "notes_avec_position_candidate": 48
     },
     {
       "ville": "Agadir",
       "url_glovo": 147,
       "notes_glovo": 133,
       "osm_toutes_categories": 244,
-      "notes_avec_position_candidate": 8
+      "notes_avec_position_candidate": 35
     },
     {
       "ville": "Tanger",
       "url_glovo": 227,
       "notes_glovo": 191,
       "osm_toutes_categories": 578,
-      "notes_avec_position_candidate": 21
+      "notes_avec_position_candidate": 53
     },
     {
       "ville": "Rabat",
       "url_glovo": 295,
       "notes_glovo": 243,
       "osm_toutes_categories": 1015,
-      "notes_avec_position_candidate": 46
+      "notes_avec_position_candidate": 87
     },
     {
       "ville": "Marrakech",
       "url_glovo": 496,
       "notes_glovo": 381,
       "osm_toutes_categories": 889,
-      "notes_avec_position_candidate": 12
+      "notes_avec_position_candidate": 82
     },
     {
       "ville": "Casablanca",
       "url_glovo": 1031,
       "notes_glovo": 725,
       "osm_toutes_categories": 1326,
-      "notes_avec_position_candidate": 45
+      "notes_avec_position_candidate": 172
     }
   ]
 }

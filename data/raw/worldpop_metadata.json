@@ -1,0 +1,40 @@
+{
+  "source": "WorldPop Global 2015-2030 (R2025A, constrained 100m)",
+  "fichier": "mar_pop_2025_CN_100m_R2025A_v1.tif",
+  "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/MAR/v1/100m/constrained/mar_pop_2025_CN_100m_R2025A_v1.tif",
+  "annee": 2025,
+  "resolution": "100 m (EPSG:4326)",
+  "licence": "CC BY 4.0",
+  "date_traitement": "2026-12-20T15:45:05",
+  "taille_mo": 19.72,
+  "resultats": {
+    "restaurants_modelisation.csv": {
+      "nb_lignes": 700,
+      "nan_500m": 0,
+      "pct_nan_500m": 0.0,
+      "mediane_500m": 7603.6,
+      "moyenne_500m": 7322.4,
+      "coherence": {
+        "n_moins_2km": 368,
+        "mediane_moins_2km": 4232.1,
+        "n_plus_8km": 13,
+        "mediane_plus_8km": 14061.9,
+        "coherence_centre_gt_peripherie": false
+      }
+    },
+    "restaurants_osm_univers.csv": {
+      "nb_lignes": 9107,
+      "nan_500m": 0,
+      "pct_nan_500m": 0.0,
+      "mediane_500m": 7065.3,
+      "moyenne_500m": 6520.9,
+      "coherence": {
+        "n_moins_2km": 4279,
+        "mediane_moins_2km": 2230.6,
+        "n_plus_8km": 353,
+        "mediane_plus_8km": 12621.0,
+        "coherence_centre_gt_peripherie": false
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ ville_sim = col_v.selectbox("Ville du projet", villes_dispo, index=idx_casa, key
 cat_in = col_c.selectbox("Catégorie OSM envisagée", cats_osm, index=idx_resto, key="sim_cat")
 
 cat_grille = "restaurant" if "restaurant" in cat_in else cat_in
-grille = utils.calculer_grille_cachee(ville_sim, cat_grille, 0.35, 0.25, 0.20, 0.20)
+grille = utils.calculer_grille_cachee(ville_sim, cat_grille, 0.30, 0.20, 0.20, 0.15, 0.15)
 
 options_pos = ["Saisie manuelle des coordonnées"]
 if not grille.empty:
