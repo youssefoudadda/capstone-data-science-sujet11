@@ -1,0 +1,51 @@
+url_glovo,ville,nom,nom_candidat,source_position,latitude,longitude,motif_reserve,revue_nom
+https://glovoapp.com/fr/ma/casablanca/stores/mc-machwi,Casablanca,Ô Machwi,Ô Machwi,appariement_overture,33.528589,-7.648565,,concordant
+https://glovoapp.com/fr/ma/kenitra/stores/step-burger-knt,Kenitra,Step Burger,step burger,appariement_osm,34.2618215,-6.5844159,,concordant
+https://glovoapp.com/fr/ma/agadir/stores/linan-kebab-agdr,Agadir,Linan Kebab,Linan Kebab,appariement_overture,30.425209,-9.591701,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/kyoto-sushi1,Casablanca,Kyoto Sushi,Kyoto Sushi,appariement_overture,33.535322,-7.61169,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/nativkitchen,Marrakech,Nativkitchen,Nativ Kitchen,appariement_overture,31.621212,-8.019901,,concordant
+https://glovoapp.com/fr/ma/rabat/stores/pietri-palace,Rabat,Pietri Palace,Pietri palace,appariement_overture,34.016542,-6.830555,Deux objets OSM au même nom,à vérifier
+https://glovoapp.com/fr/ma/rabat/stores/cactus-cafe-resto-rbt,Rabat,Cactus Café-Resto,Café & restaurant cactus,appariement_overture,34.011663,-6.828589,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/dar-chhiwate-mar,Marrakech,Dar Chhiwate,Dar Chhiwate,appariement_overture,31.662296,-8.004198,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/alpha-burger-mar,Marrakech,ALPHA Marrakech,Alpha Marrakech,appariement_overture,31.638313,-8.016653,,concordant
+https://glovoapp.com/fr/ma/tanger/stores/royal-box-tng,Tanger,Royal Box,Royal Box,appariement_overture,35.77376,-5.793907,,concordant
+https://glovoapp.com/fr/ma/bouznika/stores/opolpo-bzk,Bouznika,Opolpo,Opolpo,appariement_overture,33.79048,-7.15795,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/bab-al-hara-mar,Marrakech,Bab Al Hara,Cafe Bab Al Hara,appariement_overture,31.651333,-8.01665,,concordant
+https://glovoapp.com/fr/ma/rabat/stores/dipndip-rbt,Rabat,Dip N Dip,Dipndip,appariement_osm,33.9543167,-6.8494526,Enseigne Dip n Dip,à vérifier
+https://glovoapp.com/fr/ma/casablanca/stores/mitmi-cas,Casablanca,Mitmi,Mitmi,appariement_overture,33.574785,-7.643124,,concordant
+https://glovoapp.com/fr/ma/mohammedia/stores/pizza-hut-mhd,Mohammedia,Pizza Hut,Pizza Hut,appariement_osm,33.7079913,-7.3491848,Chaîne Pizza Hut,à vérifier
+https://glovoapp.com/fr/ma/el-jadida/stores/resto-house-ejd,El-jadida,Resto House,Resto House,appariement_osm,33.2247821,-8.5019316,,concordant
+https://glovoapp.com/fr/ma/fes/stores/la-breva-fes,Fes,La Breva,Café la breva,appariement_osm,34.0353511,-5.0044977,,concordant
+https://glovoapp.com/fr/ma/kenitra/stores/blueberry-knt,Kenitra,BlueBerry,Blue berry,appariement_osm,34.2476603,-6.6093266,,concordant
+https://glovoapp.com/fr/ma/essaouira/stores/bosco-fusion-asiatique-esa,Essaouira,BOSCO Fusion Asiatique,Restaurant BOSCO | Fusion Asiatique,appariement_overture,31.503262,-9.756606,,concordant
+https://glovoapp.com/fr/ma/kenitra/stores/mcdonald-s-knt,Kenitra,McDonald's®,McDonald's,appariement_osm,34.2504398,-6.5725564,Chaîne et deux homonymes Overture,à vérifier
+https://glovoapp.com/fr/ma/tanger/stores/beug-s-restaurant-tng,Tanger,Beug's,Beug's Restaurant,appariement_overture,35.776293,-5.809629,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/daddys-fried-chicken-mar,Marrakech,Daddy’s Fried Chicken,Daddy's Fried Chicken,appariement_overture,31.631256,-8.005759,,concordant
+https://glovoapp.com/fr/ma/oujda/stores/pause-a-paris-ojdd,Oujda,Pause À Paris,Pause à Paris,appariement_overture,34.664011,-1.913359,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/sb-cafe-mar,Marrakech,SB Café,SB CAFE,appariement_overture,31.636599,-8.016118,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/zushi-marrakech-mar,Marrakech,Zushi Marrakech,Zushi Marrakech,appariement_overture,31.631556,-8.016909,,concordant
+https://glovoapp.com/fr/ma/marrakech/stores/boston-cream,Marrakech,Boston Coffee Restaurant,Boston Coffee Restaurant,appariement_overture,31.64463,-8.000648,,concordant
+https://glovoapp.com/fr/ma/meknes/stores/kfc-mks-mks,Meknes,KFC,KFC,appariement_osm,33.8967492,-5.5540119,Chaîne KFC,à vérifier
+https://glovoapp.com/fr/ma/casablanca/stores/meat-cas-cas,Casablanca,MEAT,MEAT,appariement_overture,33.582552,-7.624991,Nom générique MEAT,à vérifier
+https://glovoapp.com/fr/ma/rabat/stores/graines-de-chocolat-rabat,Rabat,Graines de Chocolat,Graines de Chocolat,appariement_overture,33.973314,-6.831831,,concordant
+https://glovoapp.com/fr/ma/rabat/stores/face-burger,Rabat,Face Burger,Faceburger,appariement_osm,33.9939453,-6.8493165,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/niya-cas,Casablanca,Niya,Niya,appariement_osm,33.5886969,-7.632462,,concordant
+https://glovoapp.com/fr/ma/tetouan/stores/restaurant-la-dorada-tet,Tetouan,Restaurant la dorada,La Dorada,appariement_overture,35.589338,-5.334947,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/ultra-moderne-cas-1,Casablanca,Ultra moderne,Ultra Moderne,appariement_overture,33.58415,-7.610619,Nom générique Ultra moderne,à vérifier
+https://glovoapp.com/fr/ma/casablanca/stores/pancakes-and-wafflez,Casablanca,Pancakes & Wafflez,Pancakes and Wafflez,appariement_overture,33.596266,-7.645348,,concordant
+https://glovoapp.com/fr/ma/rabat/stores/japoneza-rbt,Rabat,Japonezà,JaponeZa,appariement_osm,34.0014813,-6.8503934,,concordant
+https://glovoapp.com/fr/ma/fes/stores/ben-tha-fes,Fes,Ben Thaï,Ben Thai,appariement_overture,34.026524,-4.995484,,concordant
+https://glovoapp.com/fr/ma/oujda/stores/y-n-n-ice,Oujda,Y N N Ice,Y-N-N.ice,appariement_overture,34.672342,-1.912063,,concordant
+https://glovoapp.com/fr/ma/meknes/stores/cube-noir-mks,Meknes,Cube Noir,Cube Noir,appariement_osm,33.8589249,-5.55199,,concordant
+https://glovoapp.com/fr/ma/kenitra/stores/yafa-knt,Kenitra,YAFA,Café YAFA,appariement_osm,34.2719623,-6.6253615,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/joy-bakery-cas,Casablanca,Joy Bakery,Joy Bakery,appariement_overture,33.5762,-7.658132,,concordant
+https://glovoapp.com/fr/ma/rabat/stores/zumba,Rabat,Zumba,Zumba,appariement_osm,33.9976366,-6.8477337,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/la-caniada-cas,Casablanca,La Cañada,Café Canada,appariement_overture,33.593168,-7.498954,La Cañada ou Café Canada,à vérifier
+https://glovoapp.com/fr/ma/rabat/stores/barbecue-agdal,Rabat,Barbecue Agdal,Barbecue Agdal,appariement_overture,34.001413,-6.850615,,concordant
+https://glovoapp.com/fr/ma/el-jadida/stores/le-figuig-ejd,El-jadida,Le Figuig,Le Figuig,appariement_osm,33.2484283,-8.5004493,,concordant
+https://glovoapp.com/fr/ma/settat/stores/espace-ouzoud-stt,Settat,Espace Ouzoud,Espace Ouzoud,appariement_overture,33.00202,-7.617933,,concordant
+https://glovoapp.com/fr/ma/mohammedia/stores/125-original,Mohammedia,125 Original,125 Original,appariement_overture,33.678789,-7.400064,,concordant
+https://glovoapp.com/fr/ma/larache/stores/burger-king-larache,Larache,Burger King,Burger King,appariement_osm,35.1704941,-6.1223944,Chaîne Burger King,à vérifier
+https://glovoapp.com/fr/ma/tanger/stores/anji-chinese-restaurant-,Tanger,Anji Chinese Restaurant,Anji Chinese Restaurant,appariement_overture,35.779192,-5.802849,,concordant
+https://glovoapp.com/fr/ma/casablanca/stores/restaurant-dubai-cas,Casablanca,Restaurant Dubai,Café DUBAI,appariement_overture,33.562708,-7.54843,Restaurant ou café Dubai,à vérifier
+https://glovoapp.com/fr/ma/casablanca/stores/mademoiselle-sissi-cas,Casablanca,Restaurant Snack Mademoiselle Sissi,Mademoiselle Sissi,appariement_osm,33.5785594,-7.6246821,,concordant

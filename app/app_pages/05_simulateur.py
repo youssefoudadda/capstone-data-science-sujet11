@@ -61,7 +61,7 @@ if soumis:
     r1, r2, r3 = st.columns(3)
     r1.metric("Note Glovo estimée", f"{pred:.1f} %", border=True, height="stretch")
     r2.metric(f"Médiane observée ({ville_sim})", f"{med_ville:.1f} %", border=True, height="stretch")
-    r3.metric("Incertitude moyenne (MAE CV5)", f"± {mod['mae_meilleur_cv5']:.2f} pts", border=True, height="stretch")
+    r3.metric("Erreur absolue moyenne (CV5)", f"{mod['mae_meilleur_cv5']:.2f} pts", border=True, height="stretch")
 
     with st.container(border=True):
         st.subheader("Variables spatiales mesurées au point évalué")
@@ -75,7 +75,7 @@ if soumis:
     st.warning(
         "À interpréter avec prudence : le modèle utilise uniquement des variables de localisation et de catégorie "
         f"(R² CV5 = {r2_best:.4f}). "
-        "Les écarts réels de satisfaction proviennent principalement de facteurs internes non disponibles avant ouverture.",
-        title="Marge d'incertitude",
+        "La MAE décrit les erreurs moyennes sur 700 fiches. Une prédiction individuelle peut être beaucoup plus éloignée de la note réelle.",
+        title="Limites de la simulation",
         icon=":material/warning:",
     )

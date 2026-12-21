@@ -6,7 +6,7 @@ import streamlit as st
 import recommandation_sig as sig
 import utils
 
-st.caption("Scoring multicritères par grille de 500 m dans l'enveloppe urbaine réelle OpenStreetMap.")
+st.caption("Grille de 500 m dans l’emprise des commerces OSM. La population est interpolée à partir des trois commerces voisins. Pour la catégorie restaurant, la zone en tête reste identique dans 255 des 310 essais de variation des poids par défaut. Vérifiez les sites sur le terrain.")
 
 _, osm, pois, _, _ = utils.charger_donnees_collecte()
 villes_dispo = sorted(osm["ville"].unique())
@@ -27,6 +27,10 @@ with st.container(border=True):
     w_vit = w5.slider("Vitalité modérée", 0.0, 1.0, 0.15, 0.05, key="w_vit")
 
 grille = utils.calculer_grille_cachee(ville_sel, cat_sel, w_conc, w_pop, w_pole, w_univ, w_vit)
+
+if not any((w_conc, w_pop, w_pole, w_univ, w_vit)):
+    st.warning("Sélectionnez au moins un critère avec un poids positif.")
+    st.stop()
 
 if grille.empty:
     st.warning("Aucun établissement OSM disponible pour construire la grille de cette ville.", title="Grille vide")

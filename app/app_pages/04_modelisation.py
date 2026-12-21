@@ -25,8 +25,8 @@ if float(mod["gain_relatif_vs_mediane_pct"]) > 0:
         f"les modèles ML surpassent la baseline Naïf (Médiane) en MAE CV5 ({mod['mae_meilleur_cv5']:.3f} vs "
         f"{mod['mae_naif_mediane_cv5']:.3f} pts, soit {mod['gain_relatif_vs_mediane_pct']:+.2f} %). "
         f"Le gain reste toutefois modeste sur les seules variables spatiales pré-ouverture (n = {mod['n_observations']}), "
-        "ce qui confirme le poids dominant de la qualité culinaire et du prix (absents sans avis/menus).",
-        title="Constat scientifique : gain L1 vs limites spatiales",
+        "avec un R² négatif. Le gain de Huber par ville est estimé à 0,041 point. L’intervalle bootstrap à 95 % va de −0,054 à +0,138 point et inclut zéro.",
+        title="Le gain reste incertain",
         icon=":material/science:",
     )
 else:

@@ -24,7 +24,7 @@
   "modele_shap": "XGBoost (L1)",
   "mae_naif_mediane_cv5": 4.583,
   "mae_meilleur_cv5": 4.483,
-  "gain_relatif_vs_mediane_pct": 2.18,
+  "gain_relatif_vs_mediane_pct": 2.17,
   "top_10_shap": {
     "Population WorldPop (500 m)": 0.3678,
     "Ratio même catégorie (500 m)": 0.2255,

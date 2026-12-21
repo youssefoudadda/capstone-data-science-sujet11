@@ -72,7 +72,7 @@ with col_g:
             f"- **1. Compréhension métier** : note de cadrage, double objectif (prédiction `note_pct` et recommandation SIG).\n"
             f"- **2. Collecte** : Glovo ({n_glovo} URL), OSM Geofabrik ({n_osm} objets + 4 285 POI), Overture Maps ({n_ov} lieux), WorldPop 100 m 2025 ; TripAdvisor bloqué HTTP 403.\n"
             f"- **3. Exploration (EDA)** : médiane `note_pct` à 93 %, effet plafond, population WorldPop 2025 et corrélations spatiales.\n"
-            f"- **4. Préparation** : {rapport['jeu_modelisation']} fiches localisées certifiées (OSM + Overture) dans un `Pipeline` scikit-learn sans fuite.\n"
+            f"- **4. Préparation** : {rapport['jeu_modelisation']} fiches avec position candidate (OSM + Overture) dans un `Pipeline` scikit-learn sans fuite.\n"
             f"- **5. Modélisation & SHAP** : 4 modèles ML en perte L1/robuste + 2 baselines naïves en CV 5-fold et `GroupKFold` par ville.\n"
             f"- **6. Déploiement** : cette application multipage Streamlit."
         )

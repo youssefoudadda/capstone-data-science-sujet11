@@ -290,7 +290,7 @@ def main():
     best_pipe = modeles[best_name]
     best_pipe.fit(X, y)
     joblib.dump(best_pipe, MODELS_DIR / "best_pipeline.joblib")
-    print(f"\nMeilleur modèle ML (MAE CV5, R² > 0) : {best_name} -> sauvegardé dans models/best_pipeline.joblib")
+    print(f"\nModèle retenu en CV5 : {best_name} -> sauvegardé dans models/best_pipeline.joblib")
 
     # Interprétation SHAP sur le meilleur modèle à base d'arbres (repli sur RF si TreeExplainer incompatible)
     tree_candidates = [m for m in ("XGBoost (L1)", "Random Forest (L1)", "LightGBM (L1)") if m in ml_only.index]
@@ -321,7 +321,8 @@ def main():
 
     mae_naif_med = float(comp_df.loc["Naïf (Médiane)", "MAE_CV5"])
     mae_best = float(comp_df.loc[best_name, "MAE_CV5"])
-    gain_rel_pct = round(100.0 * (mae_naif_med - mae_best) / mae_naif_med, 2)
+    ref = mean_absolute_error(y, preds_cv_dict["Naïf (Médiane)"])
+    gain_rel_pct = round(100.0 * (ref - mean_absolute_error(y, preds_cv_dict[best_name])) / ref, 2)
 
     summary = {
         "n_observations": int(len(X)),

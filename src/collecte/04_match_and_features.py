@@ -131,7 +131,7 @@ def main():
                 if pd.isna(glovo.loc[i, "cuisine_principale"]) and taxo in OVERTURE_TAXO_VERS_CUISINE:
                     glovo.loc[i, "cuisine_principale"] = OVERTURE_TAXO_VERS_CUISINE[taxo]
                 nb_ov_ok += 1
-        log.info("Appariements complémentaires Overture certifiés : %d", nb_ov_ok)
+        log.info("Appariements complémentaires Overture candidats : %d", nb_ov_ok)
 
     if len(ecartes):
         ecartes["statut_match"] = "conflit_fiche"
