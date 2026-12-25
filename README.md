@@ -17,7 +17,7 @@ Le classement SIG sert à choisir des zones à visiter. Il conserve la première
 
 ## Vue d’ensemble (démarche CRISP-DM)
 
-1. **Compréhension métier** : prédiction de la satisfaction client (`note_pct`) avant ouverture et recommandation SIG sur 31 villes marocaines (cadrage détaillé dans [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf)).
+1. **Compréhension métier** : prédiction de la satisfaction client (`note_pct`) avant ouverture et recommandation SIG sur 31 villes marocaines (cadrage détaillé dans [rapport_projet.pdf](rapport/rapport_projet.pdf)).
 2. **Collecte des données (`src/collecte/`)** :
    - **Glovo Maroc** : 5 826 observations brutes consolidées en **3 491 URL distinctes**, dont **2 727 notes `note_pct` cohérentes** (aucun avis individuel exposé).
    - **OpenStreetMap (Geofabrik)** : **9 107 établissements** (points + polygones, 81 doublons retirés) et **4 285 POI** (universités/collèges et pôles d’activité), sous licence **ODbL 1.0**.
@@ -32,7 +32,7 @@ Le classement SIG sert à choisir des zones à visiter. Il conserve la première
    - Meilleur modèle ML (`MAE CV5`) : **Huber (L1/L2)** (`MAE CV5 = 4,483` pts, `GroupKFold = 4,591`), surpassant le **Naïf Médiane** (`MAE CV5 = 4,583` pts, `GroupKFold = 4,631`, soit **`+2,17 %`** en CV5). Les 4 modèles battent la médiane en CV5 (`XGBoost (L1)` : `4,530`, `RMSE = 7,264`). Interprétation **SHAP** sur `XGBoost (L1)` (`09_shap_importance.png`, `10_shap_beeswarm.png`) : `Population WorldPop (500 m)` n° 1 (`0,3678`).
 5. **Moteur SIG & Application Web (`src/analyse/recommandation_sig.py`, `app/streamlit_app.py`)** :
    - Application multipage **RestauMap Maroc** (Streamlit + PyDeck + Apache ECharts) en 5 pages : Vue d’ensemble, Carte de l’offre SIG, Recommandation d’implantation (grille 500 m + **population WorldPop** + zones de chalandise), Modélisation & SHAP, Simulateur pré-ouverture.
-6. **Livrables finaux** : [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
+6. **Livrables finaux** : [rapport_projet.pdf](rapport/rapport_projet.pdf), [PRESENTATION_SOUTENANCE_SUJET11.pptx](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx) et [01_EDA_Modelisation.ipynb](notebooks/01_EDA_Modelisation.ipynb).
 
 ---
 
@@ -51,7 +51,7 @@ Mon_projet/
 ├── models/                           # best_pipeline.joblib, model_comparison.csv, résumés JSON
 ├── notebooks/01_EDA_Modelisation.ipynb
 ├── rapport/
-│   ├── RAPPORT_FINAL_SUJET11.pdf     # Rapport académique final (cadrage + 6 phases CRISP-DM)
+│   ├── rapport_projet.pdf     # Rapport académique final (cadrage + 6 phases CRISP-DM)
 │   ├── PRESENTATION_SOUTENANCE_SUJET11.pptx # Support de soutenance (15 min)
 │   └── figures/                      # Figures prédictions & SHAP utilisées par l'app
 ├── src/
@@ -104,4 +104,4 @@ py -m venv venv
 - **Glovo** : pages publiques consultées en mode invité sans donnée personnelle ([conditions](https://glovoapp.com/docs/fr/legal/terms/)).
 - **TripAdvisor** : bloqué en HTTP 403 ; aucun avis individuel collecté.
 
-Voir [RAPPORT_FINAL_SUJET11.pdf](rapport/RAPPORT_FINAL_SUJET11.pdf) et la [présentation de soutenance](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx).
+Voir [rapport_projet.pdf](rapport/rapport_projet.pdf) et la [présentation de soutenance](rapport/PRESENTATION_SOUTENANCE_SUJET11.pptx).
